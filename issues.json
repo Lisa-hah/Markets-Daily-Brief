@@ -1,66 +1,54 @@
 {
-  "updated_at": "2026-12-10T11:50:23+08:00",
+  "updated_at": "2026-12-10T11:59:33+08:00",
   "latest": "2026-12-10",
   "issues": [
     {
       "date": "2026-11-25",
-      "file": "2026-11-25.html",
-      "has_audio": true
+      "file": "2026-11-25.html"
     },
     {
       "date": "2026-11-26",
-      "file": "2026-11-26.html",
-      "has_audio": true
+      "file": "2026-11-26.html"
     },
     {
       "date": "2026-11-27",
-      "file": "2026-11-27.html",
-      "has_audio": true
+      "file": "2026-11-27.html"
     },
     {
       "date": "2026-11-30",
-      "file": "2026-11-30.html",
-      "has_audio": true
+      "file": "2026-11-30.html"
     },
     {
       "date": "2026-12-01",
-      "file": "2026-12-01.html",
-      "has_audio": true
+      "file": "2026-12-01.html"
     },
     {
       "date": "2026-12-02",
-      "file": "2026-12-02.html",
-      "has_audio": true
+      "file": "2026-12-02.html"
     },
     {
       "date": "2026-12-03",
-      "file": "2026-12-03.html",
-      "has_audio": true
+      "file": "2026-12-03.html"
     },
     {
       "date": "2026-12-04",
-      "file": "2026-12-04.html",
-      "has_audio": true
+      "file": "2026-12-04.html"
     },
     {
       "date": "2026-12-07",
-      "file": "2026-12-07.html",
-      "has_audio": true
+      "file": "2026-12-07.html"
     },
     {
       "date": "2026-12-08",
-      "file": "2026-12-08.html",
-      "has_audio": true
+      "file": "2026-12-08.html"
     },
     {
       "date": "2026-12-09",
-      "file": "2026-12-09.html",
-      "has_audio": true
+      "file": "2026-12-09.html"
     },
     {
       "date": "2026-12-10",
-      "file": "2026-12-10.html",
-      "has_audio": true
+      "file": "2026-12-10.html"
     }
   ]
 }
