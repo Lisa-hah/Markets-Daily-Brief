@@ -22,89 +22,29 @@ body {
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', sans-serif;
 }
-.container {
-  max-width: 600px;
-  margin: 0 auto;
-}
-.header {
-  text-align: center;
-  padding: 24px 0 32px;
-}
-.header h1 {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.header .sub {
-  font-size: 13px;
-  color: var(--mute);
-}
-.issue-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.container { max-width: 600px; margin: 0 auto; }
+.header { text-align: center; padding: 24px 0 32px; }
+.header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.header .sub { font-size: 13px; color: var(--mute); }
+.issue-list { display: flex; flex-direction: column; gap: 8px; }
 .issue-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  background: #FFFFFF;
-  border: 1px solid var(--band);
-  border-radius: 6px;
-  text-decoration: none;
-  color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; background: #FFFFFF; border: 1px solid var(--band);
+  border-radius: 6px; text-decoration: none; color: var(--ink);
   transition: border-color 0.15s, background 0.15s;
 }
-.issue-item:hover {
-  border-color: var(--accent-text);
-  background: var(--accent-light);
-}
-.issue-date {
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.issue-label {
-  font-size: 13px;
-  color: var(--accent-text);
-  font-weight: 500;
-  white-space: nowrap;
-}
-.issue-meta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.audio-tag {
-  font-size: 12px;
-  color: var(--mute);
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
+.issue-item:hover { border-color: var(--accent-text); background: var(--accent-light); }
+.issue-date { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.issue-label { font-size: 13px; color: var(--accent-text); font-weight: 500; white-space: nowrap; }
+.issue-meta { display: flex; align-items: center; gap: 14px; }
+.audio-tag { font-size: 12px; color: var(--mute); display: inline-flex; align-items: center; gap: 3px; }
 .audio-tag svg { width: 14px; height: 14px; }
 .newest-badge {
-  font-size: 10px;
-  background: var(--accent-text);
-  color: #FFF;
-  padding: 2px 6px;
-  border-radius: 3px;
-  margin-left: 6px;
-  font-weight: 500;
+  font-size: 10px; background: var(--accent-text); color: #FFF;
+  padding: 2px 6px; border-radius: 3px; margin-left: 6px; font-weight: 500;
 }
-.loading, .error {
-  text-align: center;
-  padding: 32px;
-  font-size: 14px;
-  color: var(--mute);
-}
-.footer {
-  text-align: center;
-  padding: 32px 0 16px;
-  font-size: 12px;
-  color: var(--hair-strong);
-}
+.loading, .error { text-align: center; padding: 32px; font-size: 14px; color: var(--mute); }
+.footer { text-align: center; padding: 32px 0 16px; font-size: 12px; color: var(--hair-strong); }
 </style>
 </head>
 <body>
@@ -113,12 +53,8 @@ body {
     <h1>全球宏观与资本市场每日简报</h1>
     <p class="sub">基钦周期 · 预期差 · 跨资产传导</p>
   </div>
-
   <div id="issue-container" class="loading">加载中…</div>
-
-  <div class="footer">
-    <p>每日自动更新 · Lisa-hah</p>
-  </div>
+  <div class="footer"><p>每日自动更新 · Lisa-hah</p></div>
 </div>
 
 <script>
@@ -151,9 +87,8 @@ body {
       var item = sorted[i];
       var isNewest = (i === 0);
       var dateFormatted = formatDate(item.date) + " " + getWeekday(item.date);
-      var hasAudio = item.has_audio;
       var audioHtml = "";
-      if (hasAudio) {
+      if (item.has_audio) {
         audioHtml = '<span class="audio-tag">'
           + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
           + '语音</span>';
@@ -163,10 +98,7 @@ body {
         + '<span class="issue-date">' + dateFormatted
         + (isNewest ? '<span class="newest-badge">最新</span>' : '')
         + '</span>'
-        + '<span class="issue-meta">'
-        + audioHtml
-        + '<span class="issue-label">查看 &rarr;</span>'
-        + '</span>'
+        + '<span class="issue-meta">' + audioHtml + '<span class="issue-label">查看 &rarr;</span></span>'
         + '</a>';
     }
     html += '</div>';
@@ -179,10 +111,12 @@ body {
       return res.json();
     })
     .then(function (data) {
-      if (data && Array.isArray(data.issues)) {
-        render(data.issues);
+      // 兼容两种格式：数组格式 或 {issues: [...]} 对象格式
+      var issues = Array.isArray(data) ? data : (data && data.issues ? data.issues : null);
+      if (issues && issues.length > 0) {
+        render(issues);
       } else {
-        throw new Error("数据格式错误");
+        throw new Error("数据为空");
       }
     })
     .catch(function (err) {
