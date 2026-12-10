@@ -26,10 +26,9 @@ jobs:
           import json
           import os
           import re
-          from datetime import datetime, timezone, timedelta
 
           pattern = re.compile(r'^(\d{4})[-_](\d{2})[-_](\d{2})\.html$', re.IGNORECASE)
-          by_date = {}
+          issues = []
 
           for fname in os.listdir('.'):
               if fname.lower() == 'index.html':
@@ -37,22 +36,18 @@ jobs:
               m = pattern.match(fname)
               if m:
                   date_str = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
-                  if date_str not in by_date or '-' in fname:
-                      by_date[date_str] = fname
+                  # 检测是否有对应音频
+                  has_audio = os.path.exists(f"audio/{date_str}.mp3")
+                  issues.append({"date": date_str, "file": fname, "has_audio": has_audio})
 
-          issues = [{"date": d, "file": by_date[d]} for d in sorted(by_date.keys())]
-          tz_bj = timezone(timedelta(hours=8))
-          payload = {
-              "updated_at": datetime.now(tz_bj).isoformat(timespec="seconds"),
-              "latest": issues[-1]["date"] if issues else "",
-              "issues": issues
-          }
+          # 按日期排序（升序）
+          issues.sort(key=lambda x: x["date"])
 
           with open("issues.json", "w", encoding="utf-8") as f:
-              json.dump(payload, f, ensure_ascii=False, indent=2)
+              json.dump(issues, f, ensure_ascii=False, indent=2)
               f.write("\n")
 
-          print(f"Indexed {len(issues)} issue(s). Latest: {payload['latest']}")
+          print(f"Indexed {len(issues)} issue(s). Latest: {issues[-1]['date'] if issues else 'none'}")
           EOF
 
       - name: Commit and push updated issues.json
