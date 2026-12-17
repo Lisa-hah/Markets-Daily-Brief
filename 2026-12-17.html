@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球宏观与资本市场每日简报 · 2026-12-17（周四）</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --surface-2: #fdfdfb;
+    --ink: #1c1917;
+    --ink-2: #44403c;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #0f172a;
+    --up: #15803d;
+    --down: #b91c1c;
+    --p1: #991b1b;
+    --p1-bg: #fef2f2;
+    --p2: #9a3412;
+    --p2-bg: #fff7ed;
+    --p3: #1e40af;
+    --p3-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: #1d4ed8; text-decoration: none; border-bottom: 1px solid rgba(29,78,216,.25); transition: border-color .15s; }
+  a:hover { border-bottom-color: #1d4ed8; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 28px 24px 0; }
+
+  /* 交互组件：日期切换栏 & 语音播报栏 */
+  .date-nav, .audio-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 12px; font-size: 13px;
+  }
+  .date-nav-left, .audio-meta, .audio-controls { display: flex; align-items: center; gap: 8px; }
+  .bar-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 4px; }
+  .nav-btn, .audio-ctrl-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+    padding: 4px 10px; border-radius: 6px; font-size: 12.5px; cursor: pointer;
+  }
+  .nav-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .date-select { border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 12.5px; background: #fff; color: var(--ink); }
+  .date-nav-hint, .audio-status, .audio-time { color: var(--muted); font-size: 12px; }
+  .audio-play-btn {
+    width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--accent); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  }
+  .audio-track { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 180px; }
+  .audio-seek { flex: 1; accent-color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: stretch;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 30px; margin-top: 16px;
+  }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 14px; font-size: 30px; line-height: 1.22; letter-spacing: -.01em; color: var(--accent); }
+  .hero-meta { display: flex; flex-direction: column; gap: 5px; font-size: 12.8px; color: var(--ink-2); }
+  .hero-side {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 20px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-num { font-size: 28px; font-weight: 800; letter-spacing: -.02em; color: var(--accent); margin-bottom: 8px; }
+  .hero-sub { font-size: 12.8px; color: var(--ink-2); line-height: 1.6; }
+
+  .logic-bar {
+    margin: 16px 0 32px; padding: 16px 20px; border-radius: 10px;
+    background: #1c1917; color: #f5f5f4; font-size: 13.8px; line-height: 1.7;
+  }
+  .logic-bar strong { color: #fde68a; }
+
+  /* Sections */
+  .sec { margin-top: 40px; }
+  .sec h2 {
+    font-size: 20px; font-weight: 800; margin: 0 0 14px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .sec h3 { font-size: 15.5px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+  .sec-lead { margin: 0 0 16px; font-size: 14px; color: var(--ink-2); }
+
+  /* Exec summary */
+  .exec-list { display: flex; flex-direction: column; gap: 12px; }
+  .exec-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px;
+  }
+  .exec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 14.5px; }
+  .exec-item p { margin: 5px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+  .prio {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; flex-shrink: 0;
+  }
+  .p1 { background: var(--p1-bg); color: var(--p1); border: 1px solid #fecaca; }
+  .p2 { background: var(--p2-bg); color: var(--p2); border: 1px solid #fed7aa; }
+  .p3 { background: var(--p3-bg); color: var(--p3); border: 1px solid #bfdbfe; }
+
+  /* Charts & Tables */
+  .chart-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin: 16px 0 20px;
+  }
+  .chart-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .table-wrap {
+    overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; background: #f5f5f4; color: var(--ink); font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f0efeb; vertical-align: top; color: var(--ink-2); }
+  tr:last-child td { border-bottom: none; }
+  .cat-row td { background: #fafaf9; font-weight: 700; color: var(--accent); font-size: 12.5px; letter-spacing: .02em; }
+  .hi-row td { background: #fffbeb; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .up { color: var(--up); font-weight: 600; }
+  .down { color: var(--down); font-weight: 600; }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
+  }
+  .card-kicker { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+  .card p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+  .bullet-list {
+    margin: 8px 0 16px; padding: 16px 18px 16px 34px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  }
+  .bullet-list li { margin-bottom: 10px; font-size: 13.6px; color: var(--ink-2); }
+  .bullet-list li:last-child { margin-bottom: 0; }
+
+  /* Social */
+  .social-list { display: flex; flex-direction: column; gap: 12px; }
+  .social-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+  .social-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 14px; }
+  .social-item p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; }
+  .tag-fact { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .tag-rumor { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+  .tag-sig { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+
+  /* Full-band footer (strictly aligned with .page) */
+  .full-band {
+    margin: 62px 0 0; background: #1c1917; color: #e7e5e4; padding: 42px 24px 48px;
+  }
+  .full-band-inner { max-width: 1032px; margin: 0 auto; }
+  .full-band h2 { margin: 0 0 14px; font-size: 21px; color: #ffffff; border-bottom: 1px solid #44403c; padding-bottom: 10px; }
+  .conclusion-lead { font-size: 14.5px; line-height: 1.75; color: #f5f5f4; margin: 0 0 22px; }
+  .conclusion-lead strong { color: #fde68a; }
+  .watch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .watch-item { background: #292524; border: 1px solid #44403c; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.65; color: #d6d3d1; }
+  .watch-item strong { color: #ffffff; }
+  .sources-block h3 { font-size: 14px; color: #a8a29e; margin: 0 0 10px; }
+  .sources-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px;
+    padding-left: 18px; margin: 0; font-size: 12.2px;
+  }
+  .sources-grid a { color: #93c5fd; border-bottom-color: rgba(147,197,253,.3); }
+  .sources-grid a:hover { border-bottom-color: #93c5fd; }
+
+  @media (max-width: 820px) {
+    .hero, .grid-2, .watch-grid, .sources-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 交互组件一：日期切换栏 -->
+  <nav class="date-nav" id="date-nav" aria-label="简报期数切换">
+    <div class="date-nav-left">
+      <span class="bar-tag">ISSUE</span>
+      <button type="button" class="nav-btn" id="btn-prev" disabled>← 上一期</button>
+      <select id="date-select" class="date-select" aria-label="选择简报日期">
+        <option value="2026-12-17">2026-12-17</option>
+      </select>
+      <button type="button" class="nav-btn" id="btn-next" disabled>下一期 →</button>
+    </div>
+    <span class="date-nav-hint" id="date-nav-hint">第 1 / 1 期</span>
+  </nav>
+
+  <!-- 交互组件二：每日简报语音播报栏 -->
+  <div class="audio-bar" id="audio-bar" role="region" aria-label="每日简报语音播报">
+    <audio id="briefing-audio" preload="metadata"></audio>
+    <button type="button" class="audio-play-btn" id="audio-play" aria-label="播放或暂停语音简报">
+      <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <polygon points="6,4 20,12 6,20"></polygon>
+      </svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none;" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16"></rect>
+        <rect x="14" y="4" width="4" height="16"></rect>
+      </svg>
+    </button>
+    <div class="audio-meta">
+      <span class="bar-tag">AUDIO</span>
+      <span class="audio-status" id="audio-status">正在检测当日语音简报...</span>
+    </div>
+    <div class="audio-track">
+      <input type="range" id="audio-seek" class="audio-seek" min="0" max="100" value="0" step="0.1" aria-label="播放进度">
+      <span class="audio-time" id="audio-time">00:00 / 00:00</span>
+    </div>
+    <div class="audio-controls">
+      <button type="button" class="audio-ctrl-btn" id="audio-speed" aria-label="切换倍速">1.0x</button>
+      <button type="button" class="audio-ctrl-btn" id="audio-mute" aria-label="静音切换">静音</button>
+    </div>
+  </div>
+
+  <!-- 顶部 Hero 区域 -->
+  <header class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">GLOBAL MACRO &amp; CAPITAL MARKETS BRIEFING · 2026-12-17（周四 · 超级央行日）</div>
+      <h1>芯片股暴力反攻助纳指年内翻红，美元破 106.5 砸盘黄金；迈阿密晚宴无书面休战展期，今晚欧英央行决战</h1>
+      <p class="hero-desc">
+        过去 24 小时，全球资本市场在<strong>“芯片产业链绝地反击”</strong>与<strong>“高利率紧缩定价再升温”</strong>的激烈拉扯中完成剧烈换挡：美股周三（12/16）低开高走，录得感恩节次日以来最大单日涨幅——标普 500 收涨 <strong>+1.17%</strong> 至 <strong>6,974.08</strong> 点（重逼 7,000 点关口），纳斯达克综合劲扬 <strong>+1.48%</strong> 至 23,448.50 点（年内涨幅由负转正至 +0.9%），道指涨 +0.43% 至 47,916.42 点，罗素 2000 涨 +0.82%。半导体成为绝对引擎：<strong>AMD 飙升 +9.30%</strong>，<strong>美光科技（MU）</strong>借与苹果达成 <strong>85 亿美元</strong>存储供应协议大涨 <strong>+7.87%</strong>，<strong>英伟达（NVDA）</strong>放量反弹 <strong>+3.41%</strong>（成交 3.04 亿股，超三月均值 43%），直接带动周四早盘<strong>韩国 KOSPI 跳空暴涨 +3.03%</strong>（+152.61 点）重返 5,192.30 点。然而债汇商端却拉响鹰派警报：纽约联储主席威廉姆斯明言仍需更多紧缩，<strong>高盛随即将美联储下一次加息预测提前至 2027 年 1 月</strong>（市场隐含概率飙至 <strong>83%</strong>），推动美债 10Y 跳升 6bp 触及 <strong>4.90%</strong>、30Y 升至 <strong>5.30%</strong>、美元指数（DXY）大涨 +0.81% 突破 <strong>106.57</strong>；强美元叠加油轮在波斯湾再遭袭击与美国原油库存意外下降，推动 <strong>WTI 原油飙升 +3.50% 至 $78.74</strong>，而<strong>现货黄金重挫 -2.38% 退守 $3,617.75</strong>，比特币滑落至 $43,812（恐慌指数低至 6/100）。地缘与亚洲端，迈阿密中美元首私人晚宴落幕但<strong>未宣布书面关税休战展期</strong>，距 1 月 10 日到期仅剩 25 天倒计时；中国 10 年期国债收益率周二收盘史上首次跌破 <strong>1.50%</strong>（1.4925%，周三回弹至 1.525%），中美利差扩至约 338bp；今日迎来超级央行周四：英国 11 月 CPI 意外温和（3.6%）令 20:00 英国央行加息概率从 90% 降至 78%，21:15 欧洲央行料加息 25bp 至 2.75%。
+      </p>
+      <div class="meta-row">
+        <span>基准时间：2026-12-17 09:48（UTC+8）</span>
+        <span>欧美行情：12/16 官方收盘</span>
+        <span>亚太行情：12/16 收盘 / 12/17 早盘开市</span>
+        <span>今日焦点：20:00 BoE · 21:15 ECB</span>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-num">6,974.08</div>
+      <div class="hero-sub">
+        <strong>标普 500（12/16 收盘）</strong>：单日 <strong>+1.17%</strong>（+80.62 点），创感恩节后最大涨幅，纳指年内翻红至 +0.9%<br><br>
+        <strong>美债 10Y / DXY</strong>：4.90%（+6bp）/ 106.57（+0.81%）<br>
+        <strong>WTI 原油 / 黄金</strong>：$78.74（+3.50%）/ $3,618（-2.38%）<br>
+        <strong>中债 10Y 纪录</strong>：史上首破 1.50%（1.4925% → 1.525%）<br>
+        <strong>KOSPI 早盘 / 恒指昨收</strong>：5,192（+3.03%）/ 21,956（-0.77%）
+      </div>
+    </div>
+  </header>
+
+  <div class="logic-bar">
+    <span class="logic-tag">DOMINANT LOGIC</span>
+    <span><strong>主导交易逻辑：</strong>市场正陷入极其撕裂的<strong>“微观科技反弹 vs. 宏观利率紧缩”</strong>博弈——美光 85 亿美元苹果存储大单与中美芯片贸易情绪缓和引爆半导体空头回补（AMD +9.3%、MU +7.9%、KOSPI 今晨 +3.0%），但威廉姆斯鹰声叠加高盛改口预测 <strong>1 月加息（市场定价 83%）</strong>已把 10Y 美债推至 4.90%、DXY 推至 106.57，将黄金砸跌 2.38% 并把中美 10Y 利差拉宽至 338bp；随着迈阿密晚宴未出书面关税展期、今日晚间欧英央行与明日日央行接力登场，股市反弹的持续性将直接接受“5% 美债边界”的终极检验。</span>
+  </div>
+
+  <!-- 01 核心摘要 -->
+  <section class="sec">
+    <h2>01｜核心摘要 Executive Summary（过去 24 小时最核心增量）</h2>
+    <p class="sec-lead">按对全球跨资产定价、利率路径与未来 48 小时超级央行决议的边际冲击排序，每条完整展开事实、传导逻辑、资产影响与市场预期差。</p>
+    <div class="exec-list">
+
+      <div class="exec-item">
+        <div class="exec-head">
+          <span class="prio p1">P1</span>
+          <strong>芯片股暴力反攻带动美股创感恩节后最大涨幅：AMD 飙 9.3%、美光获苹果 85 亿大单涨 7.9%，韩股今晨跳涨 3%</strong>
+        </div>
+        <p><strong>发生了什么：</strong>美东周三（12/16），经历两日连挫的美股在早盘震荡后迎来强劲空头回补，标普 500 指数收涨 <strong>+1.17%</strong>（+80.62 点）至 <strong>6,974.08</strong> 点，纳斯达克综合大涨 <strong>+1.48%</strong>（+342.07 点）至 <strong>23,448.50</strong> 点（年内涨幅重新转正至 +0.9%），道指涨 +0.43%（+202.91 点）至 47,916.42 点，罗素 2000 涨 +0.82% 至 2,606.77 点。反弹绝对核心来自超跌半导体板块：<strong>美光科技（MU）</strong>因曝出与苹果达成高达 <strong>85 亿美元</strong>的存储芯片供应协议，叠加中美科技对话缓和预期，大涨 <strong>+7.87%</strong>；<strong>AMD</strong> 飙升 <strong>+9.30%</strong> 收报 $454.45；<strong>英伟达（NVDA）</strong>在为美国本土买家优化采购条款以缓冲出口管制冲击、且北京会晤通报缓和极端封锁担忧后，放量收涨 <strong>+3.41%</strong> 报 $123.28（单日成交 3.037 亿股，高出三月均值 43%）；博通（AVGO）涨 +3.07%。情绪迅速外溢至亚洲，今日（12/17）09:01 KST 韩国 KOSPI 开盘暴力跳空高开 <strong>+152.61 点（+3.03%）</strong>，一举收复 5,000 与 5,100 两道大关报 5,192.30 点（<a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-06c2cab741b294aee574c10ebe5e6073" target="_blank" rel="noopener noreferrer">AP News</a>，<a href="https://www.nasdaq.com/articles/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-expanded-chip-exports" target="_blank" rel="noopener noreferrer">Nasdaq / Motley Fool</a>，<a href="https://en.yna.co.kr/view/AEN20261217002400320" target="_blank" rel="noopener noreferrer">Yonhap</a>）。</p>
+        <p><strong>为什么重要：</strong>周二市场一度形成“弃芯片硬件、抱模型云股”的极端单边共识，英伟达创年内新低、标普 RSI 跌至 32 的超卖区间。周三的放量反攻证明，AI 硬件产业链的真实订单需求（如美光 85 亿美元苹果长约、甲骨文 420 亿新增云合同）尚未坍塌，一旦地缘监管边际噪音略微缓和，空头回补与被动买盘就会爆发极强弹性。</p>
+        <p><strong>资产与市场影响：</strong>科技与半导体板块全面领涨，纳指 100 重新向 26,000 上方修复；亚洲存储与代工链（韩国 KOSPI、中国台湾科技股及 A 股果链/存储板块）今日迎来显著顺风；相反，航空股受油价大涨 3.5% 拖累成为标普主要失血板块，汽车巨头 Stellantis 因供应商付款延迟暴跌 -9.60%。</p>
+        <p><strong>预期差评估：</strong>市场原本在标普跌破 6,900 点后普遍看空至 6,800 甚至 6,788 技术支撑位，但芯片龙头借产业大单率先翻多，打破了连续下跌惯性；然而美债 10Y 同步攀升至 4.90% 说明宏观利率阻力并未解除，标普在 6,984—7,000 强阻力区仍面临空头阻击。</p>
+      </div>
+
+      <div class="exec-item">
+        <div class="exec-head">
+          <span class="prio p1">P1</span>
+          <strong>威廉姆斯放鹰、高盛将美联储加息提前至 1 月（市场定价 83%），美债 10Y 触 4.90%、美元冲上 106.57 砸盘黄金</strong>
+        </div>
+        <p><strong>发生了什么：</strong>美东周三，美联储三号人物、纽约联储主席<strong>约翰·威廉姆斯（John Williams）</strong>公开释放强硬鹰派信号，直言需要进一步收紧货币政策以彻底压制顽固通胀。受此触发，<strong>高盛（Goldman Sachs）</strong>火速调整政策路径预测，将美联储下一次加息的基准时间提前至 <strong>2027 年 1 月</strong>；利率期货与亚洲盘交易员定价 1 月加息概率已飙升至 <strong>83%</strong>。同日公布的美国 11 月零售销售环比持平（0.0%），但剔除汽油下跌拖累后核心消费依然坚挺。美债收益率全线熊陡飙升：2 年期升 4bp 至 <strong>4.71%</strong>，10 年期大涨 6bp 触及 <strong>4.90%</strong>，30 年期涨 6bp 至 <strong>5.30%</strong>，2s10s 利差走阔至 +19bp。美元指数（DXY）单日大涨 <strong>+0.81%</strong> 强势突破 106 阻力位报 <strong>106.57</strong>；高利率与强美元联手重创无息资产，<strong>现货黄金单日暴跌 -2.38%</strong> 至 <strong>$3,617.75/盎司</strong>，现货白银跌 -0.91% 至 $42.38/盎司（<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>，<a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a>，<a href="https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/" target="_blank" rel="noopener noreferrer">Reuters / GV Wire</a>）。</p>
+        <p><strong>为什么重要：</strong>威廉姆斯作为纽约联储主席与 FOMC 永久票委，其表态历来代表联储核心领导层的政策共识。在昨日核心 PPI 环比 +0.4% 之后，威廉姆斯与高盛“1 月即加息”的共振意味着美联储可能采取“背靠背连续加息（12 月 + 1 月）”的激进节奏，而非市场此前侥幸期待的“按季度缓慢加息”，全球无风险利率中枢正逼近 5.0% 的历史警戒线。</p>
+        <p><strong>资产与市场影响：</strong>美股虽然周三借科技股反弹，但与美债收益率（4.90%）和美元（106.57）出现了罕见的“股债同向背离”，历史经验表明当 10Y 美债逼近 5.0% 时，权益估值很难持续扩张；黄金一夜回吐周二全部涨幅并跌破 $3,650 支撑，新兴市场货币与高负债资产全面承压。</p>
+        <p><strong>预期差评估：</strong>高盛仅在周二才将 2027 年美国衰退概率上调至 20%，周三便被迫将加息预测提前至 1 月，说明美联储容忍增长放缓也要强行打压通胀的决心远超市场预期，这对跨年流动性构成重大利空预期差。</p>
+      </div>
+
+      <div class="exec-item">
+        <div class="exec-head">
+          <span class="prio p1">P1</span>
+          <strong>迈阿密中美元首私人晚宴落幕但“无书面关税休战展期”，距 1 月 10 日到期进入 25 天倒计时</strong>
+        </div>
+        <p><strong>发生了什么：</strong>美东周二晚间举行的特朗普与习近平迈阿密一对一私人晚宴于周三迎来官方定调：尽管中国官媒新华社通报称两国元首进行了深入交流并达成重要共识，但在最受全球资本市场瞩目的贸易核心议题上，<strong>中美双方并未宣布任何书面的关税休战展期协议或 AI 合作协定</strong>。白宫官员将此次晚宴低调定性为对现有协议的“盘点（stocktaking）”，并直言原本就没预期会发布正式公告；中方通报则重点提及芯片与台湾议题，未提及关税期限。根据 2025 年 10 月釜山休战及今年 9 月展期的条款，现行中美关税休战将于 <strong>2027 年 1 月 10 日</strong>正式到期（目前仅剩 25 天）：一旦到期未续，特朗普第二任期对华加征关税上限将从 20% 跳升至 40%（叠加 301/232 旧关税，当前美对华平均关税已达 36.5%），而中方此前推迟至 1 月 10 日实施的 <strong>7 种额外稀土金属及磁体出口管制</strong>也将同步恢复（<a href="https://ceoeconomy.com/article/g20-summit-closes-in-doral-without-us-china-tariff-truce-extension" target="_blank" rel="noopener noreferrer">CEO Economy</a>，<a href="https://www.peacocktariffconsulting.com/xi-truce-clock/" target="_blank" rel="noopener noreferrer">Peacock Tariff Consulting</a>）。</p>
+        <p><strong>为什么重要：</strong>高层沟通渠道保持畅通虽避免了“当场谈崩”的尾部冲击，但“有口头善意、无书面展期”的模糊结果，使跨国企业与跨境资本在年末最后两周依然无法锁定明年初的关税税率。美国贸易代表格里尔会前透露，中国稀土发货虽有改善但“在金额和节奏上仍未达到美方预期”，说明双方在稀土出口与农产品采购的细节拉锯将延续至 1 月初的最后关头。</p>
+        <p><strong>资产与市场影响：</strong>周三港股成为最直接的承压出口——恒生指数收跌 <strong>-0.77%</strong> 失守 22,000 点关口（报 21,956.81 点），恒生科技跌 <strong>-1.10%</strong> 报 3,556.93 点；出海制造业与跨境供应链的关税折价短期内难以彻底消除，而稀土战略板块仍将维持事件驱动的高波动。</p>
+        <p><strong>预期差评估：</strong>此前市场高度期待迈阿密晚宴能直接官宣 3—6 个月的关税休战展期，最终“无书面宣布”属于轻微低于预期，导致昨日亚太时段港股与上证指数承压；但中方通报在芯片议题上的克制与美方芯片股的强劲反弹，说明市场仍倾向于相信双方会在 1 月 10 日前通过工作层达成技术性展期。</p>
+      </div>
+
+      <div class="exec-item">
+        <div class="exec-head">
+          <span class="prio p1">P1</span>
+          <strong>超级央行周四决战：英国 11 月 CPI 意外温和（3.6%）冷却 BoE 鹰派，今晚 21:15 欧洲央行料加息 25bp 至 2.75%</strong>
+        </div>
+        <p><strong>发生了什么：</strong>北京时间今日（12/17）晚间，全球市场迎来英国央行（20:00）与欧洲央行（21:15）背靠背利率决议，明日午间日本央行接力登场。昨日公布的英国 11 月通胀数据出现关键降温：英国 11 月 CPI 同比持平于 <strong>3.6%</strong>（低于市场一致预期的 3.7%，终结了此前连续四个月的攀升势头），环比意外下降 <strong>-0.3%</strong>（前值 +0.5%），核心 CPI 稳在 2.8%，服务业通胀稳在 3.7%。数据叠加前一日英国失业率意外升至 4.7%，令 LSEG 交易员定价今晚英国央行加息的概率由接近 <strong>90% 迅速回落至约 78%</strong>，英镑兑美元应声下挫 -0.45% 至 <strong>1.278</strong>（创 2025 年 4 月以来新低）。欧元区方面，由于 12 月 PMI 显示制造业与服务业扩张双双放缓（服务业创四个月新低），周三欧股全线收于数周新低（STOXX 600 跌 -0.89%、德国 DAX 跌 -1.27%、法国 CAC 40 跌 -1.37%、英国富时 100 跌 -1.02%），但市场仍一致预期今晚欧洲央行将把存款便利利率<strong>上调 25bp 至 2.75%</strong>（<a href="https://www.canadianminingreport.com/blog/uk-inflation-holds-at-3-6-in-november-2026-what-it-means-for-thursday-s-bank-of-england-rate-decision-gold-in-pounds-and-london-listed-miners" target="_blank" rel="noopener noreferrer">ONS / Canadian Mining Report</a>，<a href="https://www.nasdaq.com/articles/major-european-markets-close-multi-week-lows-weak-data-rate-concerns-hurt-stocks" target="_blank" rel="noopener noreferrer">Nasdaq / RTTNews</a>，<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+        <p><strong>为什么重要：</strong>欧元区与英国正同时面临“经济活动减速（PMI 走弱、失业率升至 4.7%）”与“中东局势推高能源价格引发通胀粘性”的典型滞胀夹击。若今晚英国央行在 78% 的加息定价下意外按兵不动（如 Aberdeen 与巴克莱预测），将引发英镑与英债的剧烈重定价；而欧洲央行加息 25bp 后的声明措辞（是否暗示 2027 年继续加息），将决定德债 3.11% 与欧股能否止血。</p>
+        <p><strong>资产与市场影响：</strong>欧股连续承压（DAX 失守 25,000 关键支撑跌至 24,800 区域），英镑破位 1.28 直接助推美元指数冲破 106.57；明日日本央行前，日本 11 月贸易逆差意外扩大至 1.22 万亿日元（出口增速不及预期），也为植田和男的鹰派空间增添了牵制。</p>
+        <p><strong>预期差评估：</strong>今晚最大预期差锚点在 <strong>20:00 英国央行</strong>——市场仍有 78% 押注加息，但连续两日就业恶化 + CPI 低于预期让“意外暂停加息”的赔率极高，一旦落地，英股富时 100 与长端英债将迎暴力反弹，而 GBP/USD 可能直扑 1.265。</p>
+      </div>
+
+      <div class="exec-item">
+        <div class="exec-head">
+          <span class="prio p2">P2</span>
+          <strong>历史性里程碑：中国 10 年期国债收益率收盘首破 1.50%（1.4925%），中美利差拉宽至 338bp 考验汇率韧性</strong>
+        </div>
+        <p><strong>发生了什么：</strong>据新华财经与 Trading Economics 数据，受中国 11 月社零（+0.5%）与固投（-8.9%）偏弱及市场强烈定价央行降息降准预期驱动，中国 10 年期国债收益率周二收盘报 <strong>1.4925%</strong>，<strong>历史上首次收盘跌破 1.50% 关键心理大关</strong>，周三小幅反弹至 <strong>1.525%</strong>。与此同时，美国 10 年期国债收益率在美联储重启加息与威廉姆斯鹰声推动下于周三晚间升至 <strong>4.90%</strong>。至此，美国 10 年期国债收益率已正式达到中国同期限国债的<strong>三倍以上</strong>，中美 10 年期名义利差倒挂幅度拉宽至约 <strong>-338bp</strong>（<a href="https://beincrypto.com/china-bond-yield-record-low-yuan/" target="_blank" rel="noopener noreferrer">BeInCrypto / 新华财经</a>，<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+        <p><strong>为什么重要：</strong>中债 10Y 跌破 1.50% 具有深远的跨资产含义：对内而言，无风险利率中枢系统性下移极大抬升了权益资产（尤其是股息率 4%—6% 的高股息央国企）与成长股的相对估值吸引力，成为周三 A 股创业板指大涨 +1.29% 的隐形护城河；但对外而言，338bp 的极端负利差叠加强美元（106.57）与中美关税休战悬而未决，令今年以来累计升值约 4% 的人民币汇率面临严峻的息差套利外流考验。</p>
+        <p><strong>资产与市场影响：</strong>债市牛市格局短期难逆，但央行在 1.50% 下方可能通过公开市场操作或窗口指导防范长债过度拥挤；权益端利好高股息红利底仓与科技成长，对离岸人民币计价的港股外资流入构成一定掣肘。</p>
+        <p><strong>预期差评估：</strong>外资机构正高度警惕“中美利差超 330bp 触发人民币补跌”的尾部风险，但中国 11 月高达 +23.4% 的出口增速与庞大的贸易顺差仍为汇率提供了厚实基本面垫子，短期内人民币大概率维持有管理窄幅波动而非失控贬值。</p>
+      </div>
+
+      <div class="exec-item">
+        <div class="exec-head">
+          <span class="prio p2">P2</span>
+          <strong>波斯湾油轮再遭袭击叠加美国原油库存意外下降，WTI 飙升 +3.50% 至 $78.74，地缘通胀火种重燃</strong>
+        </div>
+        <p><strong>发生了什么：</strong>美东周三，国际油价一扫前一日大跌阴霾，成为大宗商品市场最强主线：<strong>WTI 原油期货大涨 +3.50%</strong> 收报 <strong>$78.74/桶</strong>，<strong>布伦特原油期货收涨 +2.07%</strong> 报 <strong>$84.89/桶</strong>（盘中一度涨超 3% 触及 $85.69/桶）。双重催化同步引爆油市：一方面，中东波斯湾水域再度发生针对商业油轮的袭击事件，重新点燃市场对中东航道中断与供应风险溢价的担忧；另一方面，美国官方周度原油库存意外录得下降，扭转了市场对全球原油过剩的悲观情绪（<a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a>，<a href="https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/" target="_blank" rel="noopener noreferrer">Reuters / GV Wire</a>）。</p>
+        <p><strong>为什么重要：</strong>回顾过去 48 小时，美国 11 月名义 PPI（-0.1%）与英国 11 月 CPI（3.6%）之所以勉强压住名义通胀，全靠能源价格阶段性回落。如果波斯湾航运安全恶化导致油价重新站稳 $85—$90 区间，不仅会迅速吞噬欧美刚刚出现的能源通缩红利，还将进一步锁死美联储、欧洲央行与英国央行在 2027 年一季度的鹰派立场，形成“油价涨 → 债市跌 → 估值承压”的二次通胀负循环。</p>
+        <p><strong>资产与市场影响：</strong>油气开采、油运与能源服务板块迎来直接催化，美股航空板块因燃油成本攀升预期逆势领跌；同时油价飙升也助推了美债长端收益率走高（30Y 触 5.30%）。</p>
+        <p><strong>预期差评估：</strong>尽管周三大涨，WTI 本月迄今仍累跌 -4.44%、布伦特月内仍跌 -11.26%，说明期货市场此前对中东地缘风险已极度麻木，油轮遇袭引发的空头回补具有较强突发冲击力。</p>
+      </div>
+
+      <div class="exec-item">
+        <div class="exec-head">
+          <span class="prio p3">P3</span>
+          <strong>加密市场陷入“极度恐慌（6/100）”：比特币下探 $43,360，Arthur Hayes 与 Tom Lee 逆势发声分歧显现</strong>
+        </div>
+        <p><strong>发生了什么：</strong>周三加密资产继续在冰点挣扎，比特币一度下探 <strong>$43,360</strong>（创本轮回调新低，较 2025 年 10 月 $126,080 历史高点回撤达 64%），截至美东早盘报约 <strong>$43,812</strong>（24 小时跌 -2.4%，日内振幅高达 $2,800）；以太坊表现相对抗跌，微跌 -0.4% 报 <strong>$1,404.35</strong>。alternative.me 加密恐慌与贪婪指数周三仅报 <strong>6/100</strong>（周二为 5），处于历史罕见的极端恐慌区。面对抛售，业内顶级玩家密集发声：BitMEX 联合创始人 Arthur Hayes 发表长文《Santa Baby》，押注美元流动性将在 2027 年 3 月底前维持宽松并点名看好 Zcash、Hyperliquid、Uniswap 与 Ethena；而持有 <strong>6,109,405 枚以太坊</strong>的 BitMine（Tom Lee 主导）虽较 12 月 14 日浮亏约 4.5 亿美元，但宣布转向回购公司股票而非继续买币，并表态本轮抛售已基本接近尾声（<a href="https://cryptoticker.io/en/crypto-market-december-16-2026/" target="_blank" rel="noopener noreferrer">CryptoTicker</a>）。</p>
+        <p><strong>为什么重要：</strong>当恐慌指数跌至个位数（5—6）时，往往意味着场内高杠杆散户已基本出清，但真正的底部仍需宏观流动性拐点配合——在美元指数飙至 106.57、市场定价美联储 1 月加息 83% 且周五日本央行决议尚未落地的当下，单靠业内大佬喊单难以立刻扭转趋势。</p>
+        <p><strong>资产与市场影响：</strong>加密财库公司（BitMine、Strategy）转向股票回购表明二级市场折价已具吸引力，但比特币能否重新站稳 $45,000 仍是检验风险资金是否真正回流的试金石。</p>
+        <p><strong>预期差评估：</strong>周三美股纳指大涨 +1.48% 而比特币仍承压于 $44,000 下方，反映加密资产与科技股的短期正相关性出现滞后脱节，需警惕周五日本央行决议前后的最后一次插针洗盘。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 全球主要资本市场表现 -->
+  <section class="sec">
+    <h2>02｜全球主要资本市场表现 Market Dashboard</h2>
+    <p class="sec-lead">严格区分交易状态与时间戳：美股、欧股、A/H 股及债汇商品均为 <strong>2026-12-16（周三）官方收盘或盘尾参考数据</strong>；韩国 KOSPI 同步列出 12/16 收盘与 <strong>12/17 09:01 KST 最新早盘跳涨</strong>。所有无法核实的区间变动统一标注“暂无可靠数据”，严禁估算填补。</p>
+
+    <div class="chart-card">
+      <div class="chart-title">
+        <span>图 1｜2026-12-16 全球跨资产与半导体产业链涨跌幅对比全景（%）</span>
+        <span class="chart-sub">数据来源：AP News / Nasdaq / CEO Economy / Reuters / 东方财富 / Yonhap</span>
+      </div>
+      <svg viewBox="0 0 960 440" width="100%" role="img" aria-label="2026年12月16日全球芯片股大反攻与原油美元飙升、黄金欧股承压对比图" style="display:block;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;">
+  <rect x="0" y="0" width="960" height="440" rx="8" fill="#fcfbf9"/>
+  <text x="20" y="28" font-size="13.5" font-weight="700" fill="#0f172a">2026-12-16 跨资产剧烈轮动：芯片链暴力反攻、油价与美元飙升 vs. 黄金与欧港股下挫（%）</text>
+  <text x="20" y="46" font-size="11.5" fill="#64748b">零轴位于 x=420；比例尺 1% = 44px（绿条收涨 / 红条收跌，KOSPI 为 12/17 09:01 KST 开盘跳涨）</text>
+
+  <!-- Gridlines: zero at 420 -->
+  <line x1="288" y1="62" x2="288" y2="396" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="332" y1="62" x2="332" y2="396" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="376" y1="62" x2="376" y2="396" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="420" y1="58" x2="420" y2="400" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="552" y1="62" x2="552" y2="396" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="684" y1="62" x2="684" y2="396" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="816" y1="62" x2="816" y2="396" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+
+  <text x="288" y="416" text-anchor="middle" font-size="11" fill="#64748b">-3%</text>
+  <text x="332" y="416" text-anchor="middle" font-size="11" fill="#64748b">-2%</text>
+  <text x="376" y="416" text-anchor="middle" font-size="11" fill="#64748b">-1%</text>
+  <text x="420" y="416" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">0%</text>
+  <text x="552" y="416" text-anchor="middle" font-size="11" fill="#64748b">+3%</text>
+  <text x="684" y="416" text-anchor="middle" font-size="11" fill="#64748b">+6%</text>
+  <text x="816" y="416" text-anchor="middle" font-size="11" fill="#64748b">+9%</text>
+
+  <!-- Positive Bars -->
+  <text x="205" y="81" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">AMD（芯片领涨）</text>
+  <rect x="420" y="69" width="409" height="15" rx="3" fill="#0f766e"/>
+  <text x="835" y="81" font-size="11.5" font-weight="700" fill="#0f766e">+9.30%</text>
+
+  <text x="205" y="105" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">美光科技 (MU · 苹果大单)</text>
+  <rect x="420" y="93" width="346" height="15" rx="3" fill="#0d9488"/>
+  <text x="772" y="105" font-size="11.5" font-weight="700" fill="#0f766e">+7.87%</text>
+
+  <text x="205" y="129" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">WTI 原油（波斯湾遇袭）</text>
+  <rect x="420" y="117" width="154" height="15" rx="3" fill="#14b8a6"/>
+  <text x="580" y="129" font-size="11.5" font-weight="700" fill="#0f766e">+3.50%</text>
+
+  <text x="205" y="153" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">英伟达 (NVDA · 放量反弹)</text>
+  <rect x="420" y="141" width="150" height="15" rx="3" fill="#14b8a6"/>
+  <text x="576" y="153" font-size="11.5" font-weight="700" fill="#0f766e">+3.41%</text>
+
+  <text x="205" y="177" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">韩国 KOSPI (12/17 早盘)</text>
+  <rect x="420" y="165" width="133" height="15" rx="3" fill="#2dd4bf"/>
+  <text x="559" y="177" font-size="11.5" font-weight="700" fill="#0f766e">+3.03%</text>
+
+  <text x="205" y="201" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">纳斯达克综合 / 创业板指</text>
+  <rect x="420" y="189" width="65" height="15" rx="3" fill="#2dd4bf"/>
+  <text x="491" y="201" font-size="11.5" font-weight="700" fill="#0f766e">+1.48% / +1.29%</text>
+
+  <text x="205" y="225" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">标普 500 / 美元指数 DXY</text>
+  <rect x="420" y="213" width="51" height="15" rx="3" fill="#5eead4"/>
+  <text x="477" y="225" font-size="11.5" font-weight="700" fill="#0f766e">+1.17% / +0.81%</text>
+
+  <!-- Negative Bars -->
+  <text x="205" y="253" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">上证指数 (12/16 收盘)</text>
+  <rect x="413" y="241" width="7" height="15" rx="2" fill="#fca5a5"/>
+  <text x="407" y="253" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">-0.15%</text>
+
+  <text x="205" y="277" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">恒生指数 / 恒生科技</text>
+  <rect x="372" y="265" width="48" height="15" rx="3" fill="#f87171"/>
+  <text x="366" y="277" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">-0.77% / -1.10%</text>
+
+  <text x="205" y="301" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">泛欧 STOXX 600 / 富时 100</text>
+  <rect x="375" y="289" width="45" height="15" rx="3" fill="#f87171"/>
+  <text x="369" y="301" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">-0.89% / -1.02%</text>
+
+  <text x="205" y="325" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">德国 DAX / 法国 CAC 40</text>
+  <rect x="360" y="313" width="60" height="15" rx="3" fill="#ef4444"/>
+  <text x="354" y="325" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">-1.27% / -1.37%</text>
+
+  <text x="205" y="349" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">现货黄金 (XAU/USD)</text>
+  <rect x="315" y="337" width="105" height="15" rx="3" fill="#dc2626"/>
+  <text x="309" y="349" text-anchor="end" font-size="11.5" font-weight="700" fill="#991b1b">-2.38% ($3,618)</text>
+
+  <text x="205" y="373" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">比特币 (BTC/USD)</text>
+  <rect x="314" y="361" width="106" height="15" rx="3" fill="#b91c1c"/>
+  <text x="308" y="373" text-anchor="end" font-size="11.5" font-weight="700" fill="#991b1b">-2.40% ($43,812)</text>
+
+  <text x="205" y="395" text-anchor="end" font-size="12" font-weight="600" fill="#1e293b">现货白银 (XAG/USD)</text>
+  <rect x="380" y="383" width="40" height="15" rx="3" fill="#f87171"/>
+  <text x="374" y="395" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">-0.91% ($42.38)</text>
+</svg>
+      <p class="chart-note"><strong>图表解读：</strong>周三全球资产呈现出鲜明的“科技硬件绝地反攻 + 能源强美元走高 + 黄金欧港股承压”三轨并行格局。AMD（+9.30%）、美光（+7.87%）与英伟达（+3.41%）暴力修复前两日跌幅，迅速点燃周四早盘韩国 KOSPI（+3.03%）；但美元飙升至 106.57 与 10Y 美债逼近 4.90% 无情砸盘现货黄金（-2.38%）与比特币（-2.40%），欧洲股指则在弱 PMI 与加息前夜全线收低。</p>
+    </div>
+
+    <h3>全市场跨资产行情总表（48 项核心标的）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>资产类别 / 标的</th>
+            <th>最新价 / 收益率</th>
+            <th>单日 / 日内变动</th>
+            <th>近 5 日 / 本周变动</th>
+            <th>年初至今（YTD）</th>
+            <th>时间与交易状态（UTC+8）</th>
+            <th>来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="cat-row"><td colspan="7">一、股票市场 · 美股（12/16 美东周三官方收盘）</td></tr>
+          <tr>
+            <td><strong>标普 500（S&amp;P 500）</strong></td>
+            <td class="num">6,974.08</td>
+            <td class="num up">+1.17% (+80.62)</td>
+            <td class="num down">本周 -1.3%</td>
+            <td class="num up">+1.9%</td>
+            <td>12/17 05:00 · 12/16 收盘</td>
+            <td><a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-06c2cab741b294aee574c10ebe5e6073" target="_blank" rel="noopener noreferrer">AP News</a></td>
+          </tr>
+          <tr>
+            <td><strong>纳斯达克综合（IXIC）</strong></td>
+            <td class="num">23,448.50</td>
+            <td class="num up">+1.48% (+342.07)</td>
+            <td class="num down">本周 -0.6%</td>
+            <td class="num up">+0.9%（转正）</td>
+            <td>12/17 05:00 · 12/16 收盘</td>
+            <td><a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-06c2cab741b294aee574c10ebe5e6073" target="_blank" rel="noopener noreferrer">AP News</a></td>
+          </tr>
+          <tr>
+            <td><strong>道琼斯工业（DJI）</strong></td>
+            <td class="num">47,916.42</td>
+            <td class="num up">+0.43% (+202.91)</td>
+            <td class="num down">本周 -2.2%</td>
+            <td class="num down">-0.3%</td>
+            <td>12/17 05:00 · 12/16 收盘</td>
+            <td><a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-06c2cab741b294aee574c10ebe5e6073" target="_blank" rel="noopener noreferrer">AP News</a></td>
+          </tr>
+          <tr>
+            <td><strong>罗素 2000（RUT）</strong></td>
+            <td class="num">2,606.77</td>
+            <td class="num up">+0.82% (+21.22)</td>
+            <td class="num down">本周 -1.5%</td>
+            <td class="num up">+5.0%</td>
+            <td>12/17 05:00 · 12/16 收盘</td>
+            <td><a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-06c2cab741b294aee574c10ebe5e6073" target="_blank" rel="noopener noreferrer">AP News</a></td>
+          </tr>
+          <tr>
+            <td><strong>费城半导体（SOX）</strong></td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num up">大涨（AMD +9.3%/MU +7.9%）</td>
+            <td class="num">强势修复</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 05:00 · 12/16 参考</td>
+            <td><a href="https://www.nasdaq.com/articles/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-expanded-chip-exports" target="_blank" rel="noopener noreferrer">Nasdaq</a></td>
+          </tr>
+
+          <tr class="cat-row"><td colspan="7">二、股票市场 · 中国 A 股与港股（12/16 周三官方收盘，12/17 早盘初段）</td></tr>
+          <tr>
+            <td><strong>上证指数（000001.SH）</strong></td>
+            <td class="num">3,622.14</td>
+            <td class="num down">-0.15%</td>
+            <td class="num">窄幅震荡</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 15:00 · 官方收盘</td>
+            <td><a href="https://caifuhao.eastmoney.com/news/20261216150659728246160?from=guba&name=5bel5Lia5a%2BM6IGU5ZCn&gubaurl=aHR0cDovL2d1YmFwb3N0LmVhc3Rtb25leS5jb20vbGlzdC8sNjAxMTM4Lmh0bWw%3D" target="_blank" rel="noopener noreferrer">东方财富</a></td>
+          </tr>
+          <tr>
+            <td><strong>深证成指（399001.SZ）</strong></td>
+            <td class="num">10,806.19</td>
+            <td class="num up">+0.32%</td>
+            <td class="num up">连涨两日</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 15:00 · 官方收盘</td>
+            <td><a href="https://caifuhao.eastmoney.com/news/20261216150659728246160?from=guba&name=5bel5Lia5a%2BM6IGU5ZCn&gubaurl=aHR0cDovL2d1YmFwb3N0LmVhc3Rtb25leS5jb20vbGlzdC8sNjAxMTM4Lmh0bWw%3D" target="_blank" rel="noopener noreferrer">东方财富</a></td>
+          </tr>
+          <tr>
+            <td><strong>沪深 300（000300.SH）</strong></td>
+            <td class="num">约 3,995.3</td>
+            <td class="num up">+0.10%</td>
+            <td class="num">4,000 关口拉锯</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 15:00 · 官方收盘</td>
+            <td><a href="https://caifuhao.eastmoney.com/news/20261216150659728246160?from=guba&name=5bel5Lia5a%2BM6IGU5ZCn&gubaurl=aHR0cDovL2d1YmFwb3N0LmVhc3Rtb25leS5jb20vbGlzdC8sNjAxMTM4Lmh0bWw%3D" target="_blank" rel="noopener noreferrer">东方财富</a></td>
+          </tr>
+          <tr>
+            <td><strong>创业板指（399006.SZ）</strong></td>
+            <td class="num">2,359.21</td>
+            <td class="num up">+1.29%</td>
+            <td class="num up">领涨两市</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 15:00 · 官方收盘</td>
+            <td><a href="https://caifuhao.eastmoney.com/news/20261216150659728246160?from=guba&name=5bel5Lia5a%2BM6IGU5ZCn&gubaurl=aHR0cDovL2d1YmFwb3N0LmVhc3Rtb25leS5jb20vbGlzdC8sNjAxMTM4Lmh0bWw%3D" target="_blank" rel="noopener noreferrer">东方财富</a></td>
+          </tr>
+          <tr>
+            <td><strong>科创 50（000688.SH）</strong></td>
+            <td class="num">约 1,343</td>
+            <td class="num">0.00%（收平）</td>
+            <td class="num">高位横盘</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 15:00 · 官方收盘</td>
+            <td><a href="https://caifuhao.eastmoney.com/news/20261216150659728246160?from=guba&name=5bel5Lia5a%2BM6IGU5ZCn&gubaurl=aHR0cDovL2d1YmFwb3N0LmVhc3Rtb25leS5jb20vbGlzdC8sNjAxMTM4Lmh0bWw%3D" target="_blank" rel="noopener noreferrer">东方财富</a></td>
+          </tr>
+          <tr>
+            <td><strong>上证 50（000016.SH）</strong></td>
+            <td class="num">约 2,777.6</td>
+            <td class="num down">-0.01%</td>
+            <td class="num">止跌企稳</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 15:00 · 官方收盘</td>
+            <td><a href="https://caifuhao.eastmoney.com/news/20261216150659728246160?from=guba&name=5bel5Lia5a%2BM6IGU5ZCn&gubaurl=aHR0cDovL2d1YmFwb3N0LmVhc3Rtb25leS5jb20vbGlzdC8sNjAxMTM4Lmh0bWw%3D" target="_blank" rel="noopener noreferrer">东方财富</a></td>
+          </tr>
+          <tr>
+            <td><strong>恒生指数（HSI）</strong></td>
+            <td class="num">21,956.81</td>
+            <td class="num down">-0.77%</td>
+            <td class="num down">失守 22,000</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 16:08 · 官方收盘</td>
+            <td><a href="https://www.eastfi.com/m/48879.html" target="_blank" rel="noopener noreferrer">东方财经网</a></td>
+          </tr>
+          <tr>
+            <td><strong>恒生科技（HSTECH）</strong></td>
+            <td class="num">3,556.93</td>
+            <td class="num down">-1.10%</td>
+            <td class="num down">连跌两日</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 16:08 · 官方收盘</td>
+            <td><a href="https://www.eastfi.com/m/48879.html" target="_blank" rel="noopener noreferrer">东方财经网</a></td>
+          </tr>
+          <tr>
+            <td><strong>港股主板成交额</strong></td>
+            <td class="num">1,675.11 亿港元</td>
+            <td class="num up">环比略放量</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 16:08 · 官方收盘</td>
+            <td><a href="https://www.eastfi.com/m/48879.html" target="_blank" rel="noopener noreferrer">东方财经网</a></td>
+          </tr>
+
+          <tr class="cat-row"><td colspan="7">三、股票市场 · 欧洲与亚太主要指数（12/16 收盘 / KOSPI 附 12/17 实时开盘）</td></tr>
+          <tr>
+            <td><strong>泛欧 STOXX 600</strong></td>
+            <td class="num">约 629.0</td>
+            <td class="num down">-0.89%</td>
+            <td class="num down">创数周新低</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 00:30 · 12/16 收盘</td>
+            <td><a href="https://www.nasdaq.com/articles/major-european-markets-close-multi-week-lows-weak-data-rate-concerns-hurt-stocks" target="_blank" rel="noopener noreferrer">Nasdaq</a></td>
+          </tr>
+          <tr>
+            <td><strong>德国 DAX</strong></td>
+            <td class="num">约 24,806</td>
+            <td class="num down">-1.27%</td>
+            <td class="num down">失守 25,000</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 00:30 · 12/16 收盘</td>
+            <td><a href="https://www.nasdaq.com/articles/major-european-markets-close-multi-week-lows-weak-data-rate-concerns-hurt-stocks" target="_blank" rel="noopener noreferrer">Nasdaq</a></td>
+          </tr>
+          <tr>
+            <td><strong>英国富时 100（FTSE 100）</strong></td>
+            <td class="num">约 10,545</td>
+            <td class="num down">-1.02%</td>
+            <td class="num down">连跌回调</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 00:30 · 12/16 收盘</td>
+            <td><a href="https://www.nasdaq.com/articles/major-european-markets-close-multi-week-lows-weak-data-rate-concerns-hurt-stocks" target="_blank" rel="noopener noreferrer">Nasdaq</a></td>
+          </tr>
+          <tr>
+            <td><strong>法国 CAC 40</strong></td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num down">-1.37%</td>
+            <td class="num down">领跌欧股</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 00:30 · 12/16 收盘</td>
+            <td><a href="https://www.nasdaq.com/articles/major-european-markets-close-multi-week-lows-weak-data-rate-concerns-hurt-stocks" target="_blank" rel="noopener noreferrer">Nasdaq</a></td>
+          </tr>
+          <tr>
+            <td><strong>日经 225（Nikkei 225）</strong></td>
+            <td class="num">跌破 57,150</td>
+            <td class="num down">周三走弱</td>
+            <td class="num">等待 12/17 补涨</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 14:30 · 12/16 参考</td>
+            <td><a href="https://www.nasdaq.com/articles/stock-market-news-dec-16-2026" target="_blank" rel="noopener noreferrer">Nasdaq</a></td>
+          </tr>
+          <tr>
+            <td><strong>韩国 KOSPI（12/16 收盘）</strong></td>
+            <td class="num">5,039.69</td>
+            <td class="num up">+0.59%（探底回升）</td>
+            <td class="num">重返 5,000 上方</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 14:30 · 反推收盘</td>
+            <td><a href="https://en.yna.co.kr/view/AEN20261217002400320" target="_blank" rel="noopener noreferrer">Yonhap</a></td>
+          </tr>
+          <tr>
+            <td><strong>韩国 KOSPI（12/17 早盘实时）</strong></td>
+            <td class="num">5,192.30</td>
+            <td class="num up">+3.03% (+152.61)</td>
+            <td class="num up">芯片引爆跳空</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 08:01 · 周四开盘</td>
+            <td><a href="https://en.yna.co.kr/view/AEN20261217002400320" target="_blank" rel="noopener noreferrer">Yonhap</a></td>
+          </tr>
+          <tr>
+            <td><strong>印度 Nifty 50</strong></td>
+            <td class="num">25,900 下方震荡</td>
+            <td class="num down">IT 板块拖累低开</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 盘中参考</td>
+            <td><a href="https://www.indiatvnews.com/business/news/16-december-2026-stock-market-updates-sensex-nifty-open-in-red-amid-weak-global-cues-it-drags-2026-12-16-1061991" target="_blank" rel="noopener noreferrer">India TV</a></td>
+          </tr>
+
+          <tr class="cat-row"><td colspan="7">四、全球债券市场与信用利差（收益率变动统一以 bp 计）</td></tr>
+          <tr>
+            <td><strong>美国 2 年期国债（US2Y）</strong></td>
+            <td class="num">4.71%</td>
+            <td class="num up">+4.0bp</td>
+            <td class="num up">定价 1 月加息</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 06:45 · 12/16 收盘</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>美国 10 年期国债（US10Y）</strong></td>
+            <td class="num">4.90%</td>
+            <td class="num up">+6.0bp</td>
+            <td class="num up">逼近 5.0% 警戒</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 06:45 · 12/16 收盘</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>美国 30 年期国债（US30Y）</strong></td>
+            <td class="num">5.30%</td>
+            <td class="num up">+6.0bp</td>
+            <td class="num up">长端熊陡</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 06:45 · 12/16 收盘</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>美债 2s10s 期限利差</strong></td>
+            <td class="num">+19.0bp</td>
+            <td class="num up">走陡 +2.0bp</td>
+            <td class="num">油价+通胀推陡</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 06:45 · 12/16 收盘</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>中国 10 年期国债（CN10Y）</strong></td>
+            <td class="num">1.525%</td>
+            <td class="num up">自 1.4925% 反弹</td>
+            <td class="num down">周二史上首破 1.50%</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 收盘参考</td>
+            <td><a href="https://beincrypto.com/china-bond-yield-record-low-yuan/" target="_blank" rel="noopener noreferrer">BeInCrypto</a></td>
+          </tr>
+          <tr>
+            <td><strong>中国 30 年期国债（CN30Y）</strong></td>
+            <td class="num">1.97% 附近</td>
+            <td class="num">2.0% 下方低位</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 参考</td>
+            <td><a href="https://tradingeconomics.com/china/30-year-bond-yield" target="_blank" rel="noopener noreferrer">Trading Economics</a></td>
+          </tr>
+          <tr>
+            <td><strong>日本 10 年期国债（JP10Y）</strong></td>
+            <td class="num">2.57%</td>
+            <td class="num down">-1.0bp</td>
+            <td class="num up">明日 BoJ 前高位</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 收盘</td>
+            <td><a href="https://tradingeconomics.com/japan/government-bond-yield" target="_blank" rel="noopener noreferrer">Trading Economics</a></td>
+          </tr>
+          <tr>
+            <td><strong>德国 10 年期国债（DE10Y）</strong></td>
+            <td class="num">3.11%</td>
+            <td class="num">0.0bp（持平）</td>
+            <td class="num">今晚 ECB 决议前</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 收盘</td>
+            <td><a href="https://tradingeconomics.com/germany/government-bond-yield" target="_blank" rel="noopener noreferrer">Trading Economics</a></td>
+          </tr>
+          <tr>
+            <td><strong>美国高收益债 OAS（HY OAS）</strong></td>
+            <td class="num">3.76%</td>
+            <td class="num">FRED 最近更新</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td>FRED 官方基准</td>
+            <td><a href="https://fred.stlouisfed.org/series/bamlh0a0hym2" target="_blank" rel="noopener noreferrer">FRED</a></td>
+          </tr>
+
+          <tr class="cat-row"><td colspan="7">五、外汇市场（12/16 收盘 / 12/17 亚盘早段参考）</td></tr>
+          <tr>
+            <td><strong>美元指数（DXY）</strong></td>
+            <td class="num">106.57</td>
+            <td class="num up">+0.81%</td>
+            <td class="num up">突破 106 · 21 月新高</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 06:45 · 12/16 收盘</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>在岸人民币（USD/CNY）</strong></td>
+            <td class="num">6.70 关口附近</td>
+            <td class="num">受 338bp 利差考验</td>
+            <td class="num">年内累升约 4%</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 参考</td>
+            <td><a href="https://beincrypto.com/china-bond-yield-record-low-yuan/" target="_blank" rel="noopener noreferrer">BeInCrypto</a></td>
+          </tr>
+          <tr>
+            <td><strong>离岸人民币（USD/CNH）</strong></td>
+            <td class="num">6.70 关口附近</td>
+            <td class="num">强美元下承压</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 参考</td>
+            <td><a href="https://beincrypto.com/china-bond-yield-record-low-yuan/" target="_blank" rel="noopener noreferrer">BeInCrypto</a></td>
+          </tr>
+          <tr>
+            <td><strong>美元/日元（USD/JPY）</strong></td>
+            <td class="num">162 附近</td>
+            <td class="num up">受美债 4.90% 推升</td>
+            <td class="num">明日 BoJ 前紧绷</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 参考</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>欧元/美元（EUR/USD）</strong></td>
+            <td class="num">1.07 下方承压</td>
+            <td class="num down">弱 PMI + 强美元</td>
+            <td class="num">今晚 ECB 考验</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 参考</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>英镑/美元（GBP/USD）</strong></td>
+            <td class="num">1.278</td>
+            <td class="num down">-0.45%</td>
+            <td class="num down">创 2025 年 4 月新低</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 盘中参考</td>
+            <td><a href="https://www.canadianminingreport.com/blog/uk-inflation-holds-at-3-6-in-november-2026-what-it-means-for-thursday-s-bank-of-england-rate-decision-gold-in-pounds-and-london-listed-miners" target="_blank" rel="noopener noreferrer">Reuters / CMR</a></td>
+          </tr>
+
+          <tr class="cat-row"><td colspan="7">六、大宗商品、波动率与数字资产（12/16 收盘 / 12/17 早段参考）</td></tr>
+          <tr>
+            <td><strong>现货黄金（XAU/USD）</strong></td>
+            <td class="num">$3,617.75 / oz</td>
+            <td class="num down">-2.38%</td>
+            <td class="num down">回吐前日涨幅</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 05:00 · 12/16 盘尾</td>
+            <td><a href="https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/" target="_blank" rel="noopener noreferrer">Reuters / GV Wire</a></td>
+          </tr>
+          <tr>
+            <td><strong>现货白银（XAG/USD）</strong></td>
+            <td class="num">$42.38 / oz</td>
+            <td class="num down">-0.91%</td>
+            <td class="num">强美元压制</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 收盘参考</td>
+            <td><a href="https://tradingeconomics.com/germany/government-bond-yield" target="_blank" rel="noopener noreferrer">Trading Economics</a></td>
+          </tr>
+          <tr>
+            <td><strong>WTI 原油（CL）</strong></td>
+            <td class="num">$78.74 / bbl</td>
+            <td class="num up">+3.50%</td>
+            <td class="num down">月内仍跌 -4.44%</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 06:45 · 12/16 收盘</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>布伦特原油（BRN）</strong></td>
+            <td class="num">$84.89 / bbl</td>
+            <td class="num up">+2.07%（盘中 $85.69）</td>
+            <td class="num down">月内仍跌 -11.26%</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/17 06:45 · 12/16 收盘</td>
+            <td><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy</a></td>
+          </tr>
+          <tr>
+            <td><strong>COMEX / LME 铜</strong></td>
+            <td class="num">$5.2639 / lb</td>
+            <td class="num up">+0.39%</td>
+            <td class="num">一年低位企稳</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 收盘参考</td>
+            <td><a href="https://tradingeconomics.com/germany/government-bond-yield" target="_blank" rel="noopener noreferrer">Trading Economics</a></td>
+          </tr>
+          <tr>
+            <td><strong>美国天然气 / 欧洲 TTF</strong></td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td>暂未获取 12/16 日终值</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>CBOE VIX 恐慌指数</strong></td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num down">随标普反弹回落</td>
+            <td class="num">前日 24.86</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 参考</td>
+            <td><a href="https://www.cboe.com/tradable-products/vix/" target="_blank" rel="noopener noreferrer">Cboe</a></td>
+          </tr>
+          <tr>
+            <td><strong>美债 MOVE 波动率指数</strong></td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td class="num">暂无可靠数据</td>
+            <td>暂未获取公开日终值</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>比特币（BTC/USD）</strong></td>
+            <td class="num">$43,812</td>
+            <td class="num down">-2.40%（低点 $43,360）</td>
+            <td class="num down">距高点回撤 64%</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 现货参考</td>
+            <td><a href="https://cryptoticker.io/en/crypto-market-december-16-2026/" target="_blank" rel="noopener noreferrer">CryptoTicker</a></td>
+          </tr>
+          <tr>
+            <td><strong>以太坊（ETH/USD）</strong></td>
+            <td class="num">$1,404.35</td>
+            <td class="num down">-0.40%</td>
+            <td class="num">相对比特币抗跌</td>
+            <td class="num">暂无可靠数据</td>
+            <td>12/16 现货参考</td>
+            <td><a href="https://cryptoticker.io/en/crypto-market-december-16-2026/" target="_blank" rel="noopener noreferrer">CryptoTicker</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03 全球宏观经济与政策动态 -->
+  <section class="sec">
+    <h2>03｜全球宏观经济与政策动态 Global Macro &amp; Policy</h2>
+    <p class="sec-lead">过去 24 小时全球宏观进入紧缩重定价与政策博弈白热化阶段：美联储三号人物释放紧缩信号、欧英经济与通胀分化、日本外贸逆差走阔以及中美关税休战进入 25 天倒计时。</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-kicker">美国经济与美联储紧缩路径</div>
+        <h4>11 月零售持平难掩内生韧性，威廉姆斯鹰声推升 1 月加息概率至 83%</h4>
+        <p>美国商务部周三公布 11 月零售销售环比持平（0.0%），表面看消费似乎停滞，但拆解结构发现主因汽油价格大跌拖累了加油站销售额，剔除能源后的核心零售依然保持稳健增长。同日，纽约联储主席威廉姆斯发表强硬讲话，强调仍需更多政策紧缩以彻底遏制通胀粘性；叠加外资持有美债规模升至今年 6 月以来新高，长端美债收益率在鹰派与油价上涨双重夹击下跳升 6bp，10Y 触及 <strong>4.90%</strong>、30Y 升至 <strong>5.30%</strong>，高盛随之将加息预测大幅提前至 2027 年 1 月，市场隐含 1 月加息概率飙至 83%（<a href="https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/" target="_blank" rel="noopener noreferrer">Reuters</a>，<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">中国债市与中美贸易休战倒计时</div>
+        <h4>中债 10Y 收盘史上首次破 1.50%，迈阿密晚宴无书面展期令 1 月 10 日成硬节点</h4>
+        <p>中国债市迎来历史性坐标：10 年期国债收益率周二收盘报 <strong>1.4925%</strong>，首次收盘跌破 1.50%，周三回弹至 1.525%，中美 10Y 利差倒挂扩至约 338bp，凸显中国货币政策以我为主的宽松预期。外交与贸易端，迈阿密中美元首私人晚宴在“达成重要共识”的克制通报中收官，未签书面关税休战展期协议。这意味着距离 2027 年 1 月 10 日休战到期仅剩 25 天——若未能续期，美方对华第二任期关税上限将由 20% 跳升至 40%，中方暂缓的 7 种稀土金属及磁体出口管制亦将重启，未来三周中美工作层密集磋商将成为离岸人民币与港股的核心扰动源（<a href="https://beincrypto.com/china-bond-yield-record-low-yuan/" target="_blank" rel="noopener noreferrer">BeInCrypto</a>，<a href="https://www.peacocktariffconsulting.com/xi-truce-clock/" target="_blank" rel="noopener noreferrer">Peacock Tariff Consulting</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">英国与欧元区超级央行日</div>
+        <h4>英国 11 月 CPI 3.6% 终结四连涨，欧盟与英国接近达成钢铁关税协议</h4>
+        <p>英国 11 月 CPI 同比报 3.6%（低于预期 3.7%）、环比 -0.3%，终结了今年中东能源飙升引发的四个月连涨；由于周二英国失业率刚意外升至 4.7%，市场对今晚 20:00 英国央行加息的定价从近 90% 骤降至 78%，Aberdeen 等机构坚持预测 MPC 今晚将惊险按兵不动。欧元区方面，12 月商业调查显示制造业录得五个月最弱扩张、服务业创四个月新低，但市场依然定价今晚 21:15 欧洲央行将加息 25bp 至 2.75%；唯一贸易暖风来自布鲁塞尔谈判代表透露，欧盟与英国已接近达成双边钢铁关税协议（<a href="https://www.canadianminingreport.com/blog/uk-inflation-holds-at-3-6-in-november-2026-what-it-means-for-thursday-s-bank-of-england-rate-decision-gold-in-pounds-and-london-listed-miners" target="_blank" rel="noopener noreferrer">ONS / CMR</a>，<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">日本与加拿大央行风险提示</div>
+        <h4>日本 11 月贸易逆差意外扩至 1.22 万亿日元，加拿大央行警告科技股抛售金融风险</h4>
+        <p>在明日（12/18）日本央行利率决议前夕，日本财务省公布 11 月贸易逆差意外扩大至 <strong>1.22 万亿日元</strong>，主因出口增速不及预期，叠加 10 年期日债收益率稳居 2.57% 高位，令植田和男在“抗日元贬值”与“护出口增长”之间面临艰难平衡。与此同时，加拿大央行（BoC）周三发布金融稳定警告，明确点出若全球高估值科技股引发连锁抛售，可能通过非银金融机构杠杆与抵押品链条向实体信用体系外溢，为欧美监管层对 AI 估值泡沫的担忧再添实锤（<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 中美港欧资本市场重要新闻 -->
+  <section class="sec">
+    <h2>04｜中美港欧资本市场重要新闻 Market News</h2>
+    <p class="sec-lead">过去 24 小时全球科技硬件大单、英伟达商业条款调整、欧洲车企流动性警报与 A 股创业板领涨结构拆解。</p>
+    <ul class="bullet-list">
+      <li><strong>美光科技（MU）斩获苹果 85 亿美元存储供应大单飙升 +7.87%，AMD 暴涨 +9.30% 引爆半导体空头回补：</strong>美东周三美股科技链迎来久违的暴力反弹，其中美光科技因曝出与苹果签署高达 <strong>85 亿美元</strong>的存储芯片长期供应协议大涨 +7.87%，彻底打消了市场对消费电子与端侧 AI 存储需求放缓的疑虑；AMD 单日暴涨 +9.30% 收报 $454.45，博通（AVGO）涨 +3.07% 报 $360.68。半导体板块的集体长阳直接点燃周四早盘亚洲存储与代工链，韩国 KOSPI 开盘暴涨 +3.03% 站回 5,192 点上方（<a href="https://www.nasdaq.com/articles/stock-market-today-dec-16-stocks-rebound-chipmakers-rally-us-china-trade-hopes" target="_blank" rel="noopener noreferrer">Nasdaq</a>，<a href="https://en.yna.co.kr/view/AEN20261217002400320" target="_blank" rel="noopener noreferrer">Yonhap</a>）。</li>
+      <li><strong>英伟达（NVDA）优化美国本土买家条款缓冲出口管制冲击，放量反弹 +3.41% 守住年内低点：</strong>在周二跌至年度新低后，英伟达周三迅速采取商业与公关反击：据市场消息，英伟达正向美国本土大型客户优化供货与商务条款，以对冲国会收紧对华出口限制可能造成的营收缺口；同时北京在迈阿密晚宴通报中对芯片议题的表态未引发极端封锁恐慌，推动 NVDA 周三放量收涨 +3.41% 至 $123.28，单日成交 3.037 亿股（较三个月日均成交量激增 43%），不过市场仍密切紧盯黄仁勋周四的进一步国会证词风险（<a href="https://www.nasdaq.com/articles/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-expanded-chip-exports" target="_blank" rel="noopener noreferrer">Nasdaq / Motley Fool</a>，<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</li>
+      <li><strong>欧洲车企拉响现金流警报：Stellantis 因供应商付款延迟暴跌 -9.60%，Worthington 财报超预期飙升 +19.61%：</strong>高利率与欧洲需求放缓正在向传统制造业现金流深处渗透。跨国汽车巨头 <strong>Stellantis</strong> 周三被曝出现供应商付款延迟问题，引发市场对其营运资金压力与库存积压的担忧，股价单日重挫 <strong>-9.60%</strong>，成为拖累欧美工业与可选消费板块的典型样本；反观业绩兑现扎实的工业金属加工商 <strong>Worthington Enterprises</strong> 凭借强劲季报暴涨 +19.61%，再次印证高利率环境下“现金流质量”是决定个股生死的唯一试金石（<a href="https://www.nasdaq.com/articles/stock-market-today-dec-16-stocks-rebound-chipmakers-rally-us-china-trade-hopes" target="_blank" rel="noopener noreferrer">Nasdaq</a>）。</li>
+      <li><strong>A 股“沪弱深创强”创业板大涨 +1.29%，港股失守 22,000 点关口但主板略放量至 1,675 亿港元：</strong>周三（12/16）A 股继续展现独立于外盘的内生结构韧性：上证指数虽受银行/传统权重拖累微跌 -0.15%（3,622.14），但深证成指涨 +0.32%（10,806.19），<strong>创业板指强势大涨 +1.29%</strong>（2,359.21），沪深 300 微涨 +0.10%，VR/消费电子与成长赛道活跃（VR ETF 银华单日涨 +1.72%）。港股则因迈阿密晚宴缺乏书面关税展期与强美元压制，恒生指数收跌 -0.77% 失守 22,000 点（21,956.81），恒生科技跌 -1.10%（3,556.93），不过成交额小幅放大至 1,675.11 亿港元，显示 22,000 点下方已有南向资金逢低承接（<a href="https://caifuhao.eastmoney.com/news/20261216150659728246160?from=guba&name=5bel5Lia5a%2BM6IGU5ZCn&gubaurl=aHR0cDovL2d1YmFwb3N0LmVhc3Rtb25leS5jb20vbGlzdC8sNjAxMTM4Lmh0bWw%3D" target="_blank" rel="noopener noreferrer">东方财富</a>，<a href="https://www.eastfi.com/m/48879.html" target="_blank" rel="noopener noreferrer">东方财经网</a>）。</li>
+      <li><strong>MKS PAMP 发布 2027 黄金重磅展望：预测均价 $4,300/盎司，波动区间 $3,300—$5,000：</strong>尽管现货黄金周三因强美元和 1 月加息定价重挫 -2.38% 退守 $3,618，全球顶级贵金属精炼与交易商 <strong>MKS PAMP</strong> 同日发布的 2027 年黄金展望依然维持长线看多立场，预计 2027 年黄金均价将达到 <strong>$4,300/盎司</strong>（宽幅震荡区间 $3,300—$5,000），汇丰（HSBC）亦同步看涨 2027 年金价，核心逻辑在于全球主权债务膨胀、滞胀风险与央行去美元化购金构成中长期刚性买盘（<a href="https://www.canadianminingreport.com/blog/uk-inflation-holds-at-3-6-in-november-2026-what-it-means-for-thursday-s-bank-of-england-rate-decision-gold-in-pounds-and-london-listed-miners" target="_blank" rel="noopener noreferrer">Canadian Mining Report</a>）。</li>
+    </ul>
+  </section>
+
+  <!-- 05 国际顶级机构与国内券商最新观点 -->
+  <section class="sec">
+    <h2>05｜国际顶级机构与国内券商最新观点 Institutional Research</h2>
+    <p class="sec-lead">收录高盛、Tickmill、Aberdeen、Capital Street FX 与 MKS PAMP 等机构对 1 月美联储加息、今晚英欧央行及美欧股指关键技术位的最新研判。</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-kicker">Goldman Sachs（高盛）</div>
+        <h4>在威廉姆斯讲话后火速将美联储加息预测提前至 2027 年 1 月</h4>
+        <p>高盛宏观团队周三迅速修正了美联储利率路径基线：在纽约联储主席威廉姆斯明言仍需进一步紧缩以遏制通胀后，高盛将下一次美联储加息时点正式提前至 <strong>2027 年 1 月</strong>。这意味着高盛认为美联储无意在 12 月重启加息后观望一个季度，而是倾向于通过“连续紧缩”快速锚定通胀预期。高盛提示，这种前置紧缩路径虽有助于压低长期通胀尾部风险，但在短期内会显著收紧美国金融条件并加剧 2027 年上半年增长放缓压力（<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">Aberdeen（安本投资）&amp; Tickmill</div>
+        <h4>英国 CPI 3.6% 降温令 BoE 决议悬念陡增，警惕标普负 Gamma 与 6,984—7,000 强阻力</h4>
+        <p>安本经济学家 Felix Feather 在英国 11 月 CPI 公布后坚持非共识判断：尽管市场仍有约 78% 概率押注今晚英国央行加息，但通胀终结四连涨叠加失业率升至 4.7%，预计 MPC 今晚将惊险选择<strong>维持利率不变（hold）</strong>。Tickmill 策略合伙人 Patrick Munnelly 亦指出，美股当前正处于负 Gamma（Negative Gamma）放大波动的敏感区，标普 500 虽借芯片股反弹至 6,974，但 6,950—7,000 上沿阻力与 6,900 看跌期权支撑之间的博弈仍极其脆弱（<a href="https://www.canadianminingreport.com/blog/uk-inflation-holds-at-3-6-in-november-2026-what-it-means-for-thursday-s-bank-of-england-rate-decision-gold-in-pounds-and-london-listed-miners" target="_blank" rel="noopener noreferrer">Canadian Mining Report</a>，<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">Capital Street FX（技术与交易台策略）</div>
+        <h4>美欧主要股指仍处中期均线下方，标普 6,984–6,999 与 DAX 25,096 为关键空头防线</h4>
+        <p>交易台量化技术报告指出，尽管周三美股科技股迎来反弹，但标普 500、纳指 100 与德国 DAX 仍运行在 20/50/100 日均线下方：标普 500 上方强阻力带位于 <strong>6,984—6,999</strong>（有效收复 7,000 方可上看 7,124），下方支撑 6,881 / 6,788；纳指 100 需日线收于 <strong>26,280</strong> 上方才能扭转弱势；德国 DAX 跌回 24,800 区域后，若失守 24,539 将直接暴露 24,235 下行空间，今晚 ECB 决议将成为决定欧股破位还是反抽的分水岭（<a href="https://www.capitalstreetfx.com/market-analysis/daily-index-report-16-dec-2026/" target="_blank" rel="noopener noreferrer">Capital Street FX</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">MKS PAMP &amp; HSBC（大宗贵金属研究）</div>
+        <h4>短线受 106.5 强美元与 4.9% 美债砸盘，但维持 2027 黄金 $4,300 均价看涨目标</h4>
+        <p>面对周三现货黄金重挫 -2.38% 至 $3,618，MKS PAMP 与汇丰均强调“短线利率冲击不改长线货币重估逻辑”。MKS PAMP 测算 2027 年黄金均价有望站上 <strong>$4,300/盎司</strong>（下限 $3,300、上限 $5,000），认为一旦美联储 1 月加息落地引发经济衰退担忧实质升温，美债实际利率见顶回落叠加各国央行持续增持黄金，将推动金价开启新一轮主升浪，当前 $3,550—$3,620 区域正逐步进入长线配置击球区（<a href="https://www.canadianminingreport.com/blog/uk-inflation-holds-at-3-6-in-november-2026-what-it-means-for-thursday-s-bank-of-england-rate-decision-gold-in-pounds-and-london-listed-miners" target="_blank" rel="noopener noreferrer">Canadian Mining Report</a>）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 知名投资人与企业家动态 -->
+  <section class="sec">
+    <h2>06｜知名投资人与企业家动态 Smart Money &amp; CEOs</h2>
+    <p class="sec-lead">追踪过去 24 小时美联储核心官员、加密宏观大佬与激进资产管理者的最新表态与操盘动向。</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-kicker">John Williams（约翰·威廉姆斯）· 纽约联储主席</div>
+        <h4>直指需进一步收紧政策遏制通胀，一锤定音引爆 1 月加息交易</h4>
+        <p>作为 FOMC 副主席兼常任票委，威廉姆斯周三的强硬表态彻底打破了市场在周二名义 PPI 下降后残存的鸽派侥幸。他明确指出当前通胀压力尚未解除，美联储需要采取更多货币紧缩措施以恢复物价稳定。这番讲话不仅令高盛立刻修改 2027 年 1 月加息预测，更直接把 10 年期美债推高至 4.90%、美元指数推至 106.57，展现出沃什时代美联储内部高度一致的鹰派抗通胀阵线（<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">Arthur Hayes · BitMEX 联合创始人 / Maelstrom CIO</div>
+        <h4>发表《Santa Baby》力挺美元流动性将延续至明年 3 月，逆势点名四大加密标的</h4>
+        <p>在比特币跌穿 $44,000、加密恐慌指数暴跌至 6/100 的极寒时刻，宏观加密交易员 Arthur Hayes 逆势发布最新随笔《Santa Baby》。Hayes 认为尽管美联储口头偏鹰，但美国财政部账户（TGA）与银行体系准备金操作将在 2027 年 3 月底前维持相对充裕的美元流动性，为高风险加密资产孕育一轮“圣诞至一季度”修复行情，并公开点名 Zcash、Hyperliquid、Uniswap 与 Ethena 作为其核心配置方向（<a href="https://cryptoticker.io/en/crypto-market-december-16-2026/" target="_blank" rel="noopener noreferrer">CryptoTicker</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">Tom Lee · Fundstrat / BitMine 核心人物</div>
+        <h4>BitMine 持仓 611 万枚以太坊浮亏 4.5 亿美元之际，暂停买币转而回购股票</h4>
+        <p>华尔街知名多头 Tom Lee 掌舵的以太坊财库巨头 BitMine 周三释放重要资本配置信号：尽管公司持有高达 <strong>6,109,405 枚以太坊</strong>（按 $1,404 现价较 12 月 14 日披露基准缩水约 4.5 亿美元），Tom Lee 却公开表态认为本轮加密抛售已“基本结束”，同时公司决定暂时停止在二级市场增持以太坊，转而利用现金回购自家折价股票，以最大化每股含币量与股东回报（<a href="https://cryptoticker.io/en/crypto-market-december-16-2026/" target="_blank" rel="noopener noreferrer">CryptoTicker</a>）。</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">白宫贸易与国会芯片审查阵营</div>
+        <h4>一边淡化迈阿密晚宴为“盘点”，一边紧盯黄仁勋周四进一步芯片听证</h4>
+        <p>华盛顿决策圈在周三呈现出鲜明的“经贸缓和、科技防堵”双轨操作：白宫高级官员将特朗普与习近平的私人晚宴降调为对既有协议的例行盘点，刻意不给书面关税展期以保持 1 月 10 日前的施压筹码；与此同时，美国国会仍紧抓高端 AI 芯片流向审查不放，周四英伟达方面的进一步听证与回应仍是悬在半导体反弹头上的一把达摩克利斯之剑（<a href="https://www.peacocktariffconsulting.com/xi-truce-clock/" target="_blank" rel="noopener noreferrer">Peacock Tariff Consulting</a>，<a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill</a>）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 X 平台市场热点与异常信号 -->
+  <section class="sec">
+    <h2>07｜X 平台市场热点与异常信号 Social Intelligence</h2>
+    <p class="sec-lead">捕捉过去 24 小时 X 平台宏观大 V、期权交易台与加密社区最炙手可热的异常信号与情绪极值。</p>
+    <div class="social-list">
+
+      <div class="social-item">
+        <div class="social-head">
+          <span class="tag tag-fact">历史级宏观图表刷屏</span>
+          <strong>@wallstengine 刷屏热议：中国 10Y 国债首破 1.50%，美债收益率已超中债三倍</strong>
+        </div>
+        <p>财经账号 Wall St Engine 在 X 平台发布的“中美 10 年期国债收益率对比图”周三引发全球宏观圈刷屏：2022 年 4 月前中债收益率还高于美债，而本周中债 10Y 收盘历史上首次跌破 1.50%（1.4925%），美债 10Y 升至 4.90%，两者息差倒挂达到惊人的三倍以上（<a href="https://beincrypto.com/china-bond-yield-record-low-yuan/" target="_blank" rel="noopener noreferrer">BeInCrypto</a>）。<strong>信号评估：</strong>高可信度宏观结构趋势；市场正激烈争论如此悬殊的利差是否会迫使人民币回吐年内 4% 涨幅，但中国庞大贸易顺差令做空人民币的套息交易屡次受挫。</p>
+      </div>
+
+      <div class="social-item">
+        <div class="social-head">
+          <span class="tag tag-sig">情绪极端冰点</span>
+          <strong>加密恐慌与贪婪指数连日徘徊 5—6/100，但以太坊相对比特币罕见走强</strong>
+        </div>
+        <p>X 平台加密交易员紧盯一项罕见背离：尽管恐惧与贪婪指数周三仅报 <strong>6/100</strong>（接近历史绝对冰点），且比特币单日再跌 2.4% 触及 $43,360，但以太坊（-0.4%）、XRP（-0.7%）与 Solana（-0.5%）跌幅却远小于比特币（<a href="https://cryptoticker.io/en/crypto-market-december-16-2026/" target="_blank" rel="noopener noreferrer">CryptoTicker</a>）。<strong>信号评估：</strong>山寨币与以太坊不再加速补跌通常是阶段性抛压接近衰竭的早期征兆，但在周五日本央行决议落地前仍需防范流动性瞬时抽离。</p>
+      </div>
+
+      <div class="social-item">
+        <div class="social-head">
+          <span class="tag tag-fact">股市与债市罕见背离</span>
+          <strong>标普 500 涨 +1.17% 与 10Y 美债飙至 4.90% 同日出现，交易台激辩“死猫跳”还是“年末反转”</strong>
+        </div>
+        <p>周三美股收盘后，X 平台华尔街交易台围绕“4.90% 美债与纳指大涨 1.48% 能否共存”展开激烈交锋。多头指出英伟达 3.04 亿股天量反弹与美光 85 亿美元苹果大单证明 AI 硬件基本面远未见顶；空头则援引负 Gamma 效应与高盛“1 月加息”预测，认为 6,984—7,000 区间是极佳的逢高做空窗口。<strong>信号评估：</strong>周四周五欧英日三大央行决议叠加周五“四巫日”期权到期，将迅速给出方向裁决。</p>
+      </div>
+
+      <div class="social-item">
+        <div class="social-head">
+          <span class="tag tag-sig">波斯湾地缘突发</span>
+          <strong>油轮遇袭引发油价盘中直线拉升 3.5%，航空股与通胀交易迅速重定价</strong>
+        </div>
+        <p>周三美盘时段，波斯湾商业油轮再遭袭击的快讯在 X 平台迅速发酵，叠加美国原油库存意外下滑，触发算法盘瞬间扫货 WTI 与布伦特期货，油价单日大涨超 3%（<a href="https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/" target="_blank" rel="noopener noreferrer">Reuters</a>）。<strong>信号评估：</strong>若未来 48 小时中东航运冲突升级，布伦特突破 $86—$88 将直接破坏欧美通胀降温叙事，成为跨年最大黑天鹅变量。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 08 跨资产分析与市场预期差 -->
+  <section class="sec">
+    <h2>08｜跨资产分析与市场预期差 Market Insights（含海外向港股与 A 股传导拆解）</h2>
+    <p class="sec-lead">深入剖析“1 月加息定价 83% + 338bp 中美利差 + 半导体暴力反攻”的跨资产张力，并精准拆解今日（周四）港股与 A 股的实盘传导路径。</p>
+
+    <div class="chart-card">
+      <div class="chart-title">
+        <span>图 2｜“1 月加息 83% + 338bp 美中利差 + 芯片反攻”向超级央行日与港 A 股传导拓扑</span>
+        <span class="chart-sub">基于 2026-12-16 收盘及 12/17 早盘实时跨资产价格构建</span>
+      </div>
+      <svg viewBox="0 0 960 360" width="100%" role="img" aria-label="2026年12月17日超级央行日与338bp中美利差向港股与A股传导路径图" style="display:block;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;">
+  <rect x="0" y="0" width="960" height="360" rx="8" fill="#fcfbf9"/>
+  <text x="20" y="28" font-size="13.5" font-weight="700" fill="#0f172a">“1 月加息定价 83% + 338bp 中美利差 + 芯片暴力反弹”向港 A 股与超级央行日传导拓扑</text>
+  <text x="20" y="46" font-size="11.5" fill="#64748b">左栏为周三夜间三大宏观与产业变量，中栏为利率/汇率/商品重定价中枢，右栏为周四港股、A 股与欧英央行映射</text>
+
+  <!-- Col 1 -->
+  <rect x="20" y="68" width="250" height="80" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="34" y="90" font-size="12" font-weight="700" fill="#9f1239">变量 A｜威廉姆斯鹰声 &amp; 高盛改口</text>
+  <text x="34" y="109" font-size="11.2" fill="#334155">纽约联储称需更多紧缩；高盛将加息</text>
+  <text x="34" y="125" font-size="11.2" fill="#334155">提前至 1 月（市场定价 83%）；美债</text>
+  <text x="34" y="141" font-size="11.2" fill="#334155">10Y 升 6bp 至 4.90%，30Y 触 5.30%</text>
+
+  <rect x="20" y="164" width="250" height="80" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="34" y="186" font-size="12" font-weight="700" fill="#065f46">变量 B｜芯片大单与情绪绝地反击</text>
+  <text x="34" y="205" font-size="11.2" fill="#334155">美光获苹果 85 亿美元存储大单 +7.87%</text>
+  <text x="34" y="221" font-size="11.2" fill="#334155">AMD 飙 9.30%、NVDA 放量反弹 3.41%</text>
+  <text x="34" y="237" font-size="11.2" fill="#334155">韩国 KOSPI 今晨跳涨 +3.03% 重返 5192</text>
+
+  <rect x="20" y="260" width="250" height="80" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="34" y="282" font-size="12" font-weight="700" fill="#92400e">变量 C｜迈阿密晚宴无书面展期</text>
+  <text x="34" y="301" font-size="11.2" fill="#334155">新华社称达成重要共识但无书面关税</text>
+  <text x="34" y="317" font-size="11.2" fill="#334155">展期文本，距 1 月 10 日仅剩 25 天；</text>
+  <text x="34" y="333" font-size="11.2" fill="#334155">波斯湾油轮遇袭推升 WTI 涨 3.5%</text>
+
+  <!-- Arrows -->
+  <path d="M270 108 L335 128" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/>
+  <path d="M270 204 L335 204" stroke="#16a34a" stroke-width="1.8" fill="none" marker-end="url(#arrG2)"/>
+  <path d="M270 300 L335 280" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/>
+
+  <!-- Col 2 -->
+  <rect x="340" y="84" width="260" height="114" rx="8" fill="#0f172a"/>
+  <text x="356" y="108" font-size="12.5" font-weight="700" fill="#fde68a">定价枢纽｜强美元 + 利率裂口</text>
+  <text x="356" y="129" font-size="11.2" fill="#e2e8f0">• DXY 飙升 +0.81% 突破 106.57</text>
+  <text x="356" y="147" font-size="11.2" fill="#e2e8f0">• 中债 10Y 破 1.50%（1.4925%/1.525%）</text>
+  <text x="356" y="165" font-size="11.2" fill="#fca5a5">• 美中 10Y 利差拉宽至 ~338bp（3倍+）</text>
+  <text x="356" y="183" font-size="11.2" fill="#fca5a5">• 现货黄金重挫 -2.38% 至 $3,618</text>
+
+  <rect x="340" y="212" width="260" height="118" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="356" y="235" font-size="12" font-weight="700" fill="#1e40af">超级央行周四｜英软欧鹰分化</text>
+  <text x="356" y="255" font-size="11.2" fill="#334155">• 英国 CPI 3.6% 低于预期（-0.3% MoM）</text>
+  <text x="356" y="272" font-size="11.2" fill="#334155">  BoE 加息概率由 90% 降至 78%，英镑 1.278</text>
+  <text x="356" y="290" font-size="11.2" fill="#334155">• ECB 今晚预期加息 25bp 至 2.75%</text>
+  <text x="356" y="308" font-size="11.2" fill="#334155">• 日本 11 月逆差扩至 1.22 万亿日元</text>
+
+  <!-- Arrows -->
+  <path d="M600 140 L665 125" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/>
+  <path d="M600 265 L665 265" stroke="#16a34a" stroke-width="1.8" fill="none" marker-end="url(#arrG2)"/>
+
+  <!-- Col 3 -->
+  <rect x="670" y="68" width="270" height="124" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="684" y="90" font-size="12" font-weight="700" fill="#0f172a">港股传导｜失守 22,000 后的修复博弈</text>
+  <text x="684" y="110" font-size="11.2" fill="#b91c1c">压制：无书面关税展期 + DXY 106.57</text>
+  <text x="684" y="126" font-size="11.2" fill="#b91c1c">令恒指昨日失守 22,000（21,956.81）</text>
+  <text x="684" y="146" font-size="11.2" fill="#0f766e">催化：美股芯片暴涨与韩股今晨 +3%，</text>
+  <text x="684" y="162" font-size="11.2" fill="#0f766e">带动恒科（3,556）与能源/油服股反抽</text>
+  <text x="684" y="180" font-size="11" fill="#64748b">警惕：338bp 美中利差对汇率与外资制约</text>
+
+  <rect x="670" y="206" width="270" height="134" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="684" y="228" font-size="12" font-weight="700" fill="#0f172a">A 股传导｜“沪弱深创强”迎半导体顺风</text>
+  <text x="684" y="248" font-size="11.2" fill="#0f766e">利好 1：苹果链/存储/半导体设备</text>
+  <text x="684" y="264" font-size="11.2" fill="#334155">美光苹果大单 + 创业板昨涨 1.29% 领跑</text>
+  <text x="684" y="282" font-size="11.2" fill="#0f766e">利好 2：油气开采与高股息国债替代</text>
+  <text x="684" y="298" font-size="11.2" fill="#334155">中债 10Y 破 1.5% 强化险资红利配置</text>
+  <text x="684" y="316" font-size="11.2" fill="#b91c1c">承压：黄金矿业股受隔夜金价 -2.38% 拖累</text>
+
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrG2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+</svg>
+      <p class="chart-note"><strong>传导机制解析：</strong>当前全球资产定价被两股反向力量撕扯：一股是“鹰派利率 + 强美元 + 油价重燃”构成的宏观重力（10Y 美债 4.90%、DXY 106.57 砸盘黄金 -2.38%），另一股是“AI 硬件订单落地 + 超跌空头回补”构成的微观推力（AMD +9.3%、美光 +7.9%、KOSPI 今晨 +3.0%）。传导至中国资产，港股受无书面关税展期与强美元压制率先跌破 22,000，今日有望借科技情绪反抽，而 A 股则依托 1.50% 低利率盾牌继续演绎“沪弱深创强”。</p>
+    </div>
+
+    <h3>一、跨资产四大核心预期差拆解</h3>
+    <p><strong>1. 黄金一夜跌 2.38%：利率重力再次战胜滞胀叙事：</strong>周二现货黄金刚刚借核心 PPI 与衰退担忧反弹至 $3,709，周三却在威廉姆斯鹰声、高盛改口 1 月加息与美元冲破 106.57 的三重暴击下重挫 -2.38% 至 $3,617.75。这证明在 10Y 美债逼近 5.0% 的极端区间，黄金短线仍难完全免疫实际利率抬升带来的算法盘抛压，只有等本周三大央行决议全部落地、美元指数在 106.5—107 区间动能衰竭，黄金的中期配置买盘才会重新占据主导。</p>
+    <p><strong>2. 油价暴涨 3.5% 是美债 4.90% 的“隐藏推手”：</strong>美债长端周三走熊陡（10Y +6bp 至 4.90%、30Y +6bp 至 5.30%、2s10s 扩至 +19bp），不仅源于威廉姆斯讲话，更因为波斯湾油轮遇袭把 WTI 重新拉回 $78.74、布伦特拉回 $85 附近。市场开始重新计入“2027 年一季度能源通胀二次抬头”的风险溢价，这是当前所有资产类别中最容易被股市多头忽视的宏观暗雷。</p>
+    <p><strong>3. 韩国 KOSPI 的 V 型暴力反转（-3.1% → -2.5% → +3.03%）：</strong>韩股在 72 小时内上演了教科书级的“外资去杠杆与空头回补”极端振幅——昨日早盘一度跌穿 4,900 至 4,883，收盘顽强收复 5,039，今晨（12/17）在美光苹果 85 亿大单与 AMD/英伟达暴涨带动下直接跳空高开 +3.03% 站上 5,192。这说明亚太科技链并未陷入趋势性崩盘，而是围绕美股半导体景气度进行高弹性震荡。</p>
+
+    <h3>二、海外冲击向港股与 A 股的实盘传导与板块映射</h3>
+    <p><strong>1. 港股传导（失守 22,000 后的科技反抽 vs. 338bp 利差与关税天花板）：</strong>周三港股因迈阿密晚宴未宣布书面关税休战展期，恒生指数收跌 -0.77% 失守 22,000 关口（报 21,956.81 点），恒生科技收跌 -1.10%（3,556.93 点），主板成交略放量至 1,675.11 亿港元。展望今日（12/17）港股盘面，正反两股外力将激烈对撞：正面催化来自隔夜纳指反弹 +1.48%、美股芯片股大涨以及今晨韩国 KOSPI 跳涨 +3.03%，有望带动恒生科技、半导体与消费电子（果链）早盘顺势反抽，同时 WTI 原油暴涨 +3.50% 直接利好港股“三桶油”及能源高股息权重；但负面压制同样刚性——美元指数突破 106.57、美债 10Y 触及 4.90% 且中美利差扩至 338bp，加之距 1 月 10 日关税大限仅剩 25 天，决定了外资长线资金在今晚欧英央行与明日日央行落地前不会大举追高，恒指 22,000—22,300 区间大概率呈现“修复性反抽、结构分化”格局，黄金矿业股今日则需消化隔夜金价 -2.38% 的补跌压力。</p>
+    <p><strong>2. A 股传导（1.50% 低利率护城河下的“沪弱深创强”与三条映射主线）：</strong>周三 A 股已经率先展现出极强的结构韧性——上证指数仅微跌 -0.15%（3,622.14），深证成指涨 +0.32%，<strong>创业板指放量收涨 +1.29%</strong>（2,359.21），沪深 300 收红 +0.10%。结合隔夜海外最新变化，今日 A 股将沿着三条清晰主线展开映射：（1）<strong>存储芯片、消费电子果链与 AI 硬件</strong>——美光 85 亿美元苹果存储大单、AMD +9.3% 与英伟达放量反弹 +3.4%，将直接提振 A 股存储、算力 PCB、光模块及果链核心标的，助推创业板与科创 50 延续强势；（2）<strong>油气开采与高股息国债替代</strong>——波斯湾油轮遇袭推升油价 +3.5% 利好上游油气与油运，而中国 10Y 国债周二收盘史上首破 1.50%（1.4925%）进一步倒逼险资与理财资金加仓高股息央国企红利底仓；（3）<strong>回避短线受金价重挫冲击的纯黄金股</strong>——隔夜现货黄金暴跌 -2.38% 至 $3,618，短线将对 A 股黄金开采板块形成明显开盘压制，宜等待超级央行周靴子落地后再评估低吸窗口。</p>
+  </section>
+
+  <!-- 09 未来重要事件及风险日历 -->
+  <section class="sec">
+    <h2>09｜未来重要事件及风险日历 Upcoming 7-Day Risk Calendar</h2>
+    <p class="sec-lead">未来 48 小时是 2026 年全球货币政策与衍生品结算的最高峰碰撞期，全部时间已换算为北京时间（UTC+8）。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>北京时间（UTC+8）</th>
+            <th>优先级</th>
+            <th>事件 / 数据</th>
+            <th>市场预期 / 关键看点</th>
+            <th>双向情景推演</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>12/17（周四）20:00</strong></td>
+            <td><span class="prio p1">P1</span></td>
+            <td><strong>英国央行（BoE）利率决议与会议纪要</strong></td>
+            <td>英国 11 月 CPI 降温至 3.6%、失业率升至 4.7%，市场加息概率从 90% 降至 78%</td>
+            <td>意外按兵不动→英镑破位急跌、富时 100 与长端英债飙升；硬派加息→加剧滞胀担忧、打压欧股</td>
+          </tr>
+          <tr>
+            <td><strong>12/17（周四）21:15</strong></td>
+            <td><span class="prio p1">P1</span></td>
+            <td><strong>欧洲央行（ECB）利率决议与拉加德发布会</strong></td>
+            <td>市场一致预期存款便利利率<strong>上调 25bp 至 2.75%</strong>，紧盯 2027 鹰派指引力度</td>
+            <td>鹰派加息→德债 10Y 破 3.15%、欧元获支撑但 DAX 承压；偏鸽暗示暂停→美元冲向 107+</td>
+          </tr>
+          <tr>
+            <td><strong>12/17（周四）晚间</strong></td>
+            <td><span class="prio p2">P2</span></td>
+            <td><strong>英伟达国会芯片流向进一步听证 / 美国初请失业金</strong></td>
+            <td>市场紧盯芯片出口合规审查是否再度升级，考验 NVDA 周三反弹成色</td>
+            <td>审查措辞可控→芯片链延续修复；抛出严厉立法新规→NVDA 二次探底拖累纳指</td>
+          </tr>
+          <tr>
+            <td><strong>12/18（周五）午间</strong></td>
+            <td><span class="prio p1">P1</span></td>
+            <td><strong>日本央行（BoJ）利率决议与植田和男记者会</strong></td>
+            <td>日债 10Y 稳居 2.57%，但日本 11 月贸易逆差扩至 1.22 万亿日元增添牵制</td>
+            <td>鹰派加息/强硬指引→USD/JPY 暴力平仓急跌，触发全球套息去杠杆；按兵不动→亚太股市普涨</td>
+          </tr>
+          <tr>
+            <td><strong>12/18（周五）21:30 / 盘尾</strong></td>
+            <td><span class="prio p1">P1</span></td>
+            <td><strong>美国核心 PCE 物价指数 &amp; 年末“四巫日”期权到期</strong></td>
+            <td>周二核心 PPI (+0.4%) 已大幅抬升 PCE 风险，四巫日叠加负 Gamma 放大尾盘振幅</td>
+            <td>核心 PCE 超预期热→10Y 美债直逼 5.0% 砸盘标普；温和回落→触发年末空头回补冲刺 7,000</td>
+          </tr>
+          <tr>
+            <td><strong>12/21（周一）盘前 / 09:00</strong></td>
+            <td><span class="prio p2">P2</span></td>
+            <td><strong>Anthropic 正式纳入纳斯达克 100 指数 &amp; 中国 12 月 LPR 报价</strong></td>
+            <td>数十亿美元指数被动买盘完成最终调仓；中债 10Y 破 1.50% 后观察 LPR 政策信号</td>
+            <td>Anthropic 纳入落地后谨防短线兑现；中国若释放宽货币指引将直接激活 A/H 跨年行情</td>
+          </tr>
+          <tr>
+            <td><strong>2027/01/10（25 天倒计时）</strong></td>
+            <td><span class="prio p1">P1</span></td>
+            <td><strong>中美关税休战协议到期硬节点</strong></td>
+            <td>迈阿密晚宴无书面展期，未来三周紧盯中美工作层是否公布技术性展期与稀土/农产品清单</td>
+            <td>官宣展期→离岸人民币与港股科技迎强催化；到期破裂→美对华关税升至 40% + 7 种稀土管制重启</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10 连续追踪与增量对比 -->
+  <section class="sec">
+    <h2>10｜连续追踪与增量对比 Continuous Tracking（2026-12-17 vs. 2026-12-16）</h2>
+    <p class="sec-lead">对比过去 24 小时全球六大核心主线的最新反转与演进，保持研究脉络的连贯性与可验证性。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>核心追踪主线</th>
+            <th>昨日状态（12/16 周三早盘）</th>
+            <th>今日增量演进（12/17 周四早盘）</th>
+            <th>趋势判定</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>美股与半导体情绪</strong></td>
+            <td>标普失守 6,900（6,893.46），纳指 YTD 转负；英伟达创年低，KOSPI 跌破 4,900</td>
+            <td>芯片链暴力反攻：AMD +9.3%、美光 +7.9%（苹果 85 亿大单）、NVDA +3.4%；标普重返 6,974，纳指 YTD 翻红，KOSPI 今晨跳涨 +3.03% 至 5,192</td>
+            <td><strong>超跌反弹</strong>（进入 7,000 强阻力考验）</td>
+          </tr>
+          <tr>
+            <td><strong>美联储路径与美债/美元</strong></td>
+            <td>10Y 美债 4.867%，DXY 105.96；市场仍盼明年一季度放缓加息</td>
+            <td>威廉姆斯放鹰、高盛将加息提前至 <strong>1 月</strong>（市场定价 83%）；10Y 跳升 6bp 至 <strong>4.90%</strong>、30Y 触 5.30%，DXY 破 106.57</td>
+            <td><strong>全面转鹰</strong>（逼近 5.0% 估值警戒）</td>
+          </tr>
+          <tr>
+            <td><strong>中美迈阿密晚宴与关税休战</strong></td>
+            <td>晚宴举行，框定 600 亿美元潜在降税清单，市场静待书面展期官宣</td>
+            <td>晚宴落幕但<strong>无书面关税展期</strong>，白宫称“盘点”、中方聚焦芯片与台湾，距 1 月 10 日到期剩 25 天</td>
+            <td><strong>悬念延续</strong>（压制港股失守 22,000）</td>
+          </tr>
+          <tr>
+            <td><strong>中国债市与 A/H 分化</strong></td>
+            <td>中债 10Y 锚定 1.52%，A 股 1.35 万亿地量，科创 50 逆势 +0.80%</td>
+            <td>中债 10Y 周二收盘<strong>史上首破 1.50%</strong>（1.4925%，周三 1.525%），中美利差达 338bp；A 股创业板大涨 +1.29%，恒指失守 22,000</td>
+            <td><strong>内松外紧</strong>（低利率托底 A 股成长）</td>
+          </tr>
+          <tr>
+            <td><strong>超级央行周（英/欧/日）</strong></td>
+            <td>英国失业率升至 4.7%，市场等待周三英国 CPI 与周四决议</td>
+            <td>英国 11 月 CPI 3.6% 低于预期（-0.3% MoM），BoE 加息概率由 90% 降至 78%，英镑跌至 1.278；ECB 今晚料加 25bp 至 2.75%</td>
+            <td><strong>英软欧鹰</strong>（今晚 20:00–21:15 揭晓）</td>
+          </tr>
+          <tr>
+            <td><strong>原油 vs. 黄金与加密</strong></td>
+            <td>原油跌近 2%（WTI $76），黄金反弹 +1.24% 至 $3,709，BTC 跌破 $45k</td>
+            <td>剧烈反转：波斯湾油轮遇袭推升 WTI 涨 +3.5% 至 $78.74；强美元砸盘黄金大跌 -2.38% 至 $3,618，BTC 续跌至 $43,812（恐慌指数 6）</td>
+            <td><strong>油强金弱</strong>（二次通胀风险抬头）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- 底部全幅通栏：今日结论与行动观察 -->
+<section class="full-band">
+  <div class="full-band-inner">
+    <h2>今日结论与行动观察 Actionable Takeaways</h2>
+    <p class="conclusion-lead">
+      过去 24 小时最值得警惕的信号，并非美股芯片股的单日暴涨，而是<strong>“标普重返 6,974 的同时，10 年期美债已悄然触及 4.90%、美元指数突破 106.57、WTI 原油飙升 3.5% 且 1 月美联储加息定价飙至 83%”</strong>。这种股债汇商的剧烈背离意味着本轮科技反弹本质上仍受制于宏观利率天花板——今晚 20:00 英国央行、21:15 欧洲央行、明日日本央行以及明晚美国核心 PCE 与“四巫日”，将在 48 小时内集中检验 4.90% 美债能否止步于 5.0% 下方。在此关键窗口，策略上切忌因芯片单日大涨而盲目追高全仓博弈，应继续坚守<strong>“景气硬件/果链存储波段 + 中国 1.50% 低利率红利底仓 + 油气/现金防尾部波动”</strong>的均衡框架，同时耐心等待黄金在 $3,550—$3,620 区间消化强美元冲击后的中线布局信号。
+    </p>
+
+    <div class="watch-grid">
+      <div class="watch-item">
+        <strong>观察 1｜今晚 20:00 英国央行与 21:15 欧洲央行背靠背决议</strong><br>
+        英国 CPI 降温至 3.6% 后，重点盯防 BoE 是否意外暂停加息引爆英镑与英债剧烈波动；ECB 加息 25bp 后的鹰派措辞将决定美元指数是冲向 107 还是在 106.5 附近回落。
+      </div>
+      <div class="watch-item">
+        <strong>观察 2｜标普 7,000 点阻力与 10Y 美债 5.0% 警戒线</strong><br>
+        10Y 美债已至 4.90%，若明晚核心 PCE 与油价反弹推动其有效突破 5.0%，美股在负 Gamma 环境下极易将周三涨幅全数回吐，标普 6,984—7,000 区间宜控制进攻仓位。
+      </div>
+      <div class="watch-item">
+        <strong>观察 3｜港股 22,000 收复战与 A 股存储/果链映射</strong><br>
+        美光 85 亿美元苹果大单与韩股早盘 +3.03% 为今日 A 股存储/消费电子及港股科技提供顺风，但中美 1 月 10 日关税休战尚无书面展期且美中利差达 338bp，港股反弹宜以波段视角看待。
+      </div>
+      <div class="watch-item">
+        <strong>观察 4｜大宗与加密风控：盯紧波斯湾油轮动态与 BTC $43,360 前低</strong><br>
+        波斯湾局势若升级将继续推升原油与能源股，并压制航空与长债；现货黄金跌至 $3,618 后静待央行周落地企稳；比特币恐慌指数虽至 6/100，在明日日央行决议前仍须严控杠杆。
+      </div>
+    </div>
+
+    <div class="sources-block">
+      <h3>本期全部原始信息与数据来源索引 Sources</h3>
+      <ul class="sources-grid">
+        <li><a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-06c2cab741b294aee574c10ebe5e6073" target="_blank" rel="noopener noreferrer">AP News：12 月 16 日美股四大指数官方收盘、周涨跌与 YTD 数据</a></li>
+        <li><a href="https://www.nasdaq.com/articles/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-expanded-chip-exports" target="_blank" rel="noopener noreferrer">Nasdaq / Motley Fool：英伟达（+3.41% 放量 3.04 亿股）、AMD（+9.30%）与博通（+3.07%）复盘</a></li>
+        <li><a href="https://www.nasdaq.com/articles/stock-market-today-dec-16-stocks-rebound-chipmakers-rally-us-china-trade-hopes" target="_blank" rel="noopener noreferrer">Nasdaq：美光获苹果 85 亿美元存储大单涨 7.87%、Worthington +19.61%、Stellantis -9.60%</a></li>
+        <li><a href="https://ceoeconomy.com/article/markets-wrap-2026-12-16" target="_blank" rel="noopener noreferrer">CEO Economy：12 月 16 日 WTI 飙升 3.50% 至 $78.74、DXY 升至 106.57、美债 2Y/10Y/30Y 收盘</a></li>
+        <li><a href="https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/" target="_blank" rel="noopener noreferrer">Reuters / GV Wire：美国 11 月零售持平、波斯湾油轮遇袭与现货黄金大跌 2.38% 至 $3,617.75</a></li>
+        <li><a href="https://www.tickmill.com/blog/daily-market-outlook-december-16-2026" target="_blank" rel="noopener noreferrer">Tickmill：威廉姆斯鹰派讲话、高盛将加息预测提前至 1 月、日本 11 月贸易逆差 1.22 万亿日元与 BoC 警告</a></li>
+        <li><a href="https://ceoeconomy.com/article/g20-summit-closes-in-doral-without-us-china-tariff-truce-extension" target="_blank" rel="noopener noreferrer">CEO Economy：迈阿密 G20 闭幕但中美元首晚宴未宣布书面关税休战展期</a></li>
+        <li><a href="https://www.peacocktariffconsulting.com/xi-truce-clock/" target="_blank" rel="noopener noreferrer">Peacock Tariff Consulting：中美 1 月 10 日休战 25 天倒计时、20%→40% 关税与 7 种稀土管制细节</a></li>
+        <li><a href="https://www.canadianminingreport.com/blog/uk-inflation-holds-at-3-6-in-november-2026-what-it-means-for-thursday-s-bank-of-england-rate-decision-gold-in-pounds-and-london-listed-miners" target="_blank" rel="noopener noreferrer">ONS / Canadian Mining Report：英国 11 月 CPI 3.6%（-0.3% MoM）、BoE 概率降至 78%、MKS PAMP $4,300 金价展望</a></li>
+        <li><a href="https://www.nasdaq.com/articles/major-european-markets-close-multi-week-lows-weak-data-rate-concerns-hurt-stocks" target="_blank" rel="noopener noreferrer">Nasdaq / RTTNews：12 月 16 日欧股全线收于数周新低（STOXX 600 -0.89%、DAX -1.27%、FTSE -1.02%、CAC -1.37%）</a></li>
+        <li><a href="https://www.capitalstreetfx.com/market-analysis/daily-index-report-16-dec-2026/" target="_blank" rel="noopener noreferrer">Capital Street FX：12 月 16 日标普 500、纳指 100、DAX 与富时 100 关键阻力支撑技术拆解</a></li>
+        <li><a href="https://beincrypto.com/china-bond-yield-record-low-yuan/" target="_blank" rel="noopener noreferrer">BeInCrypto / 新华财经：中国 10 年期国债周二收盘首破 1.50%（1.4925%）、周三 1.525% 与中美利差分析</a></li>
+        <li><a href="https://caifuhao.eastmoney.com/news/20261216150659728246160?from=guba&name=5bel5Lia5a%2BM6IGU5ZCn&gubaurl=aHR0cDovL2d1YmFwb3N0LmVhc3Rtb25leS5jb20vbGlzdC8sNjAxMTM4Lmh0bWw%3D" target="_blank" rel="noopener noreferrer">东方财富：12 月 16 日 A 股收盘（上证 3,622.14 -0.15%、深证 10,806.19 +0.32%、创业板 2,359.21 +1.29%）</a></li>
+        <li><a href="https://www.eastfi.com/m/48879.html" target="_blank" rel="noopener noreferrer">东方财经网：12 月 16 日港股收盘（恒指 21,956.81 -0.77%、恒生科技 3,556.93 -1.10%、成交 1,675.11 亿港元）</a></li>
+        <li><a href="https://en.yna.co.kr/view/AEN20261217002400320" target="_blank" rel="noopener noreferrer">韩联社（Yonhap）：12 月 17 日 09:01 KST 韩国 KOSPI 开盘暴涨 152.61 点（+3.03%）至 5,192.30</a></li>
+        <li><a href="https://www.nasdaq.com/articles/stock-market-news-dec-16-2026" target="_blank" rel="noopener noreferrer">Nasdaq：12 月 16 日日经 225 跌破 57,150 关口复盘</a></li>
+        <li><a href="https://www.indiatvnews.com/business/news/16-december-2026-stock-market-updates-sensex-nifty-open-in-red-amid-weak-global-cues-it-drags-2026-12-16-1061991" target="_blank" rel="noopener noreferrer">India TV News：12 月 16 日印度 Sensex 与 Nifty 50 盘中走势及 IT 板块拖累</a></li>
+        <li><a href="https://tradingeconomics.com/japan/government-bond-yield" target="_blank" rel="noopener noreferrer">Trading Economics：日本 10 年期国债收益率 12 月 16 日报 2.57%</a></li>
+        <li><a href="https://tradingeconomics.com/germany/government-bond-yield" target="_blank" rel="noopener noreferrer">Trading Economics：德国 10 年期国债 3.11%、现货白银 $42.38（-0.91%）与铜 $5.2639（+0.39%）</a></li>
+        <li><a href="https://cryptoticker.io/en/crypto-market-december-16-2026/" target="_blank" rel="noopener noreferrer">CryptoTicker：比特币 $43,812（恐慌指数 6/100）、Arthur Hayes《Santa Baby》与 Tom Lee BitMine 回购动向</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const FALLBACK_DATE = "2026-12-17";
+  const pathMatch = window.location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+  const currentDate = pathMatch ? pathMatch[1] : FALLBACK_DATE;
+
+  // 日期切换栏初始化
+  const sel = document.getElementById("date-select");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const hint = document.getElementById("date-nav-hint");
+
+  fetch("./issues.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(list => {
+      if (!Array.isArray(list) || !list.length) return;
+      const dates = list.map(item => typeof item === "string" ? item : item.date).filter(Boolean);
+      if (!dates.includes(currentDate)) dates.unshift(currentDate);
+      sel.innerHTML = dates.map(d => `<option value="${d}"${d === currentDate ? " selected" : ""}>${d}</option>`).join("");
+      const idx = dates.indexOf(currentDate);
+      hint.textContent = `第 ${dates.length - idx} / ${dates.length} 期`;
+      btnPrev.disabled = idx >= dates.length - 1;
+      btnNext.disabled = idx <= 0;
+      btnPrev.onclick = () => { if (idx < dates.length - 1) window.location.href = `./${dates[idx + 1]}.html`; };
+      btnNext.onclick = () => { if (idx > 0) window.location.href = `./${dates[idx - 1]}.html`; };
+      sel.onchange = () => { if (sel.value !== currentDate) window.location.href = `./${sel.value}.html`; };
+    })
+    .catch(() => {});
+
+  // 语音播报栏初始化
+  const audio = document.getElementById("briefing-audio");
+  const playBtn = document.getElementById("audio-play");
+  const iconPlay = document.getElementById("icon-play");
+  const iconPause = document.getElementById("icon-pause");
+  const statusEl = document.getElementById("audio-status");
+  const seekEl = document.getElementById("audio-seek");
+  const timeEl = document.getElementById("audio-time");
+  const speedBtn = document.getElementById("audio-speed");
+  const muteBtn = document.getElementById("audio-mute");
+  const speeds = [1.0, 1.25, 1.5, 2.0, 0.8];
+  let speedIdx = 0;
+
+  const fmt = s => {
+    if (!isFinite(s)) return "00:00";
+    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  };
+
+  audio.src = `./audio/${currentDate}.mp3`;
+  audio.addEventListener("loadedmetadata", () => {
+    statusEl.textContent = `${currentDate} 语音简报已就绪`;
+    timeEl.textContent = `00:00 / ${fmt(audio.duration)}`;
+  });
+  audio.addEventListener("error", () => {
+    statusEl.textContent = `暂未检测到 ./audio/${currentDate}.mp3`;
+  });
+  audio.addEventListener("timeupdate", () => {
+    if (audio.duration) {
+      seekEl.value = (audio.currentTime / audio.duration) * 100;
+      timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+    }
+  });
+  audio.addEventListener("ended", () => {
+    iconPlay.style.display = ""; iconPause.style.display = "none";
+  });
+  playBtn.onclick = () => {
+    if (audio.paused) {
+      audio.play().then(() => { iconPlay.style.display = "none"; iconPause.style.display = ""; }).catch(() => {});
+    } else {
+      audio.pause(); iconPlay.style.display = ""; iconPause.style.display = "none";
+    }
+  };
+  seekEl.oninput = () => { if (audio.duration) audio.currentTime = (seekEl.value / 100) * audio.duration; };
+  speedBtn.onclick = () => { speedIdx = (speedIdx + 1) % speeds.length; audio.playbackRate = speeds[speedIdx]; speedBtn.textContent = `${speeds[speedIdx]}x`; };
+  muteBtn.onclick = () => { audio.muted = !audio.muted; muteBtn.textContent = audio.muted ? "取消静音" : "静音"; };
+})();
+</script>
+</body>
+</html>
